@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Yossi Eliaz — Updates</title>
+    <link>https://yossieliaz.netlify.app/updates/</link>
+    <description>The updates page and feed have moved.</description>
+    <language>en</language>
+    <atom:link href="https://zozo123.github.io/feed.xml" rel="self" type="application/rss+xml" />
+    <atom:link href="https://yossieliaz.netlify.app/updates/index.xml" rel="alternate" type="application/rss+xml" />
+    <item>
+      <title>Updates feed moved</title>
+      <description>Subscribe to the current feed at yossieliaz.netlify.app/updates/index.xml.</description>
+      <link>https://yossieliaz.netlify.app/updates/index.xml</link>
+      <guid isPermaLink="false">legacy-feed-moved-2026-11-23</guid>
+    </item>
+  </channel>
+</rss>
