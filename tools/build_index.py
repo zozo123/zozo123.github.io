@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Render index.html, 404.html, sitemap.xml, llms.txt, and robots.txt from data/works.json.
+"""Render index.html, 404.html, article pages, sitemap.xml, llms.txt, feed.xml, and robots.txt.
 
-The page is static HTML so readers, crawlers, and answer engines see every
-entry without JavaScript; js/main.js only adds motion and the live years-on-GitHub count.
-Run: python3 tools/build_index.py
+Every output is pure static HTML/XML from data/works.json and build_articles.py;
+zero clock/random calls exist so builds remain 100% deterministic.
+Run: python3 -B tools/build_index.py  (or import tools.build_index)
 """
 from __future__ import annotations
 
@@ -14,7 +14,10 @@ from datetime import date, datetime, timezone
 from email.utils import format_datetime
 from pathlib import Path
 
-import build_articles
+try:
+    from tools import build_articles
+except ImportError:
+    import build_articles
 
 ROOT = Path(__file__).resolve().parents[1]
 SITE = "https://zozo123.github.io/"
@@ -22,6 +25,10 @@ HOME = "https://yossieliaz.netlify.app/"
 NAME = "Yossi Eliaz"
 JOB_TITLE = "Principal Engineer, AI Systems"
 TITLE = f"{JOB_TITLE} · Incredibuild"
+FONTS_URL = (
+    "https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;"
+    "1,9..144,300..900&family=Spectral:ital,wght@0,300;0,400;0,500;1,300;1,400&family=IBM+Plex+Mono:wght@400;500;600&display=swap"
+)
 PROFILES = [
     ("GitHub", "https://github.com/zozo123", ""),
     ("LinkedIn", "https://www.linkedin.com/in/yossi-eliaz/", ""),
@@ -48,10 +55,7 @@ def thumb(item: dict) -> str:
 
 
 def og_image() -> str:
-    """Share-card URL. The card is drawn by hand, so stop if it no longer carries TITLE.
-
-    The query changes with the SVG, so platforms that cache by image URL fetch the new card.
-    """
+    """Share-card URL. The card is drawn by hand, so stop if it no longer carries TITLE."""
     svg = (ROOT / "assets" / "og" / "card.svg").read_text(encoding="utf-8")
     if h(TITLE) not in svg:
         raise SystemExit("assets/og/card.svg does not carry TITLE: update it and re-render card.png (see README.md)")
@@ -59,64 +63,159 @@ def og_image() -> str:
 
 
 def labels(item: dict) -> tuple[str, str]:
-    """Caption badge and link text. An item may set either with "badge" and "cta"."""
     on_site = page_url(item).startswith(SITE)
-    badge = item.get("badge") or ("live page" if on_site else "slides & code")
-    cta = item.get("cta") or ("View live →" if on_site else "View on GitHub →")
-    return badge, cta
+    return item.get("badge") or ("live page" if on_site else "slides & code"), item.get("cta") or ("View live →" if on_site else "View on GitHub →")
+
+
+def html_shell(
+    *,
+    title: str,
+    description: str,
+    main_html: str,
+    canonical: str = "",
+    og_type: str = "",
+    og_title: str = "",
+    og_image_url: str = "",
+    json_ld_str: str = "",
+    robots: str = "",
+    prefix: str = "",
+    nav_prefix: str = "",
+    body_cls: str = "",
+    extra_head: str = "",
+    pre_main: str = "",
+    scripts: list[str] | None = None,
+    compact_nav: bool = False,
+    footer_links: bool = False,
+    footer_note: str = "",
+) -> str:
+    if len(title) > 70:
+        raise ValueError(f"<title> exceeds 70 chars ({len(title)}): {title!r}")
+    meta_parts = [
+        '<meta charset="UTF-8">',
+        '<meta name="viewport" content="width=device-width, initial-scale=1.0">',
+        '<meta name="theme-color" content="#f6f1e6">',
+        '<meta name="color-scheme" content="light">',
+        f'<meta name="robots" content="{h(robots)}">' if robots else "",
+        f"<title>{h(title)}</title>",
+        f'<meta name="description" content="{h(description)}">',
+        f'<meta name="author" content="{h(NAME)}">',
+        f'<link rel="canonical" href="{h(canonical)}">' if canonical else "",
+        f'<meta property="og:type" content="{h(og_type)}"><meta property="og:site_name" content="{h(NAME)}"><meta property="og:title" content="{h(og_title or title)}"><meta property="og:description" content="{h(description)}"><meta property="og:url" content="{h(canonical)}">' if og_type else "",
+        f'<meta property="og:image" content="{h(og_image_url)}"><meta name="twitter:card" content="summary_large_image">' if og_image_url else "",
+        extra_head,
+        f'<link rel="icon" href="{h(prefix)}assets/favicon.svg" type="image/svg+xml">',
+        '<link rel="preconnect" href="https://fonts.googleapis.com">',
+        '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>',
+        f'<link href="{h(FONTS_URL)}" rel="stylesheet">',
+        f'<link rel="stylesheet" href="{h(prefix)}css/style.css">',
+        f'<link rel="stylesheet" href="{h(prefix)}css/visuals.css">',
+        f'<script type="application/ld+json">{json_ld_str}</script>' if json_ld_str else "",
+    ]
+    nav_items = (
+        f'<a href="{h(nav_prefix)}#work">Work</a>'
+        if compact_nav
+        else (
+            f'<a href="{h(nav_prefix)}#work">Work</a>'
+            f'<a href="{h(nav_prefix)}#factories">§01 Factories</a>'
+            f'<a href="{h(nav_prefix)}#writing">§02 Agents</a>'
+            f'<a href="{h(nav_prefix)}#science">§03 Papers</a>'
+            f'<a href="{h(nav_prefix)}#essays">§04 Essays</a>'
+            f'<a href="{h(nav_prefix)}#talks">§05 Talks</a>'
+            f'<a class="mast-feature" href="{SITE}the-living-layer/">THE LIVING LAYER</a>'
+        )
+    )
+    cls_attr = f' class="{h(body_cls)}"' if body_cls else ""
+    foot_nav = (
+        '<p class="colophon-sign">Build → measure → <em>write it down.</em></p>'
+        '<nav class="colophon-links mono" aria-label="Profiles">'
+        f'<a href="{HOME}">Professional site</a>'
+        '<a href="https://github.com/zozo123">GitHub</a>'
+        '<a href="https://www.linkedin.com/in/yossi-eliaz/">LinkedIn</a>'
+        '<a href="https://scholar.google.com/citations?user=NL1ZyOgAAAAJ&amp;hl=en">Scholar</a>'
+        '<a href="https://x.com/YossiEliaz">𝕏</a></nav>'
+        if footer_links
+        else ""
+    )
+    scr_html = "\n".join(f'<script defer src="{h(s)}"></script>' for s in (scripts or []))
+    return f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+{chr(10).join(p for p in meta_parts if p)}
+</head>
+<body{cls_attr}>
+<a class="skip-link mono" href="#main">Skip to content</a>
+{pre_main}<header class="masthead">
+  <div class="masthead-inner">
+    <a class="mono mast-id" href="{h(prefix or SITE)}">Y.&nbsp;Eliaz — Collected&nbsp;Works</a>
+    <nav class="mast-nav mono" aria-label="Primary">
+      {nav_items}
+      <a href="{HOME}">Profile&nbsp;↗</a>
+      <a class="mast-gh" href="https://github.com/zozo123">GitHub&nbsp;↗</a>
+    </nav>
+  </div>
+</header>
+{main_html}
+<footer class="colophon">
+  <div class="asterism mono" aria-hidden="true">✻&nbsp;&nbsp;✻&nbsp;&nbsp;✻</div>
+  {foot_nav}<p class="mono colophon-note">{footer_note or f"© {h(NAME)}"}</p>
+</footer>
+{scr_html}
+</body>
+</html>
+"""
 
 
 def card(item: dict, number: int, *, plate: bool = False, flip: bool = False) -> str:
     badge, cta = labels(item)
-    fig = f"""<span class="fig-caption"><span class="fc-no">Fig. {number:02d}</span><span class="fc-live">● {h(badge)}</span></span>"""
-    body = f"""<span class="figure-body"><span class="figure-title">{h(item['title'])}</span><span class="figure-tldr">{h(item['tldr'])}</span><span class="mono figure-link">{h(cta)}</span></span>"""
-    image = f"""<span class="figure-thumb"><img src="{h(thumb(item))}" alt="{h(item['title'])}: page preview" width="760" height="400" loading="lazy"></span>"""
+    fig = f'<span class="fig-caption"><span class="fc-no">Fig. {number:02d}</span><span class="fc-live">● {h(badge)}</span></span>'
+    body = f'<span class="figure-body"><span class="figure-title">{h(item["title"])}</span><span class="figure-tldr">{h(item["tldr"])}</span><span class="mono figure-link">{h(cta)}</span></span>'
+    img = f'<span class="figure-thumb"><img src="{h(thumb(item))}" alt="{h(item["title"])}: page preview" width="760" height="400" loading="lazy" decoding="async"></span>'
     if plate:
         cls = "figure-card plate plate-flip reveal" if flip else "figure-card plate reveal"
-        return f"""<a class="{cls}" href="{h(page_url(item))}">{image}<span class="fig-side">{fig}{body}</span></a>"""
-    return f"""<a class="figure-card reveal" href="{h(page_url(item))}">{image}{fig}{body}</a>"""
+        return f'<a class="{cls}" href="{h(page_url(item))}">{img}<span class="fig-side">{fig}{body}</span></a>'
+    return f'<a class="figure-card reveal" href="{h(page_url(item))}">{img}{fig}{body}</a>'
 
 
 def link_card(item: dict, number: int) -> str:
-    """A card whose title and links are separate anchors, as in selected work, so "more" can add links.
-
-    The title link is stretched over the card in CSS, so a click anywhere still opens the page.
-    """
     badge, cta = labels(item)
     url = h(page_url(item))
     links = [(cta, page_url(item))] + [(m["label"], m["url"]) for m in item.get("more", [])]
-    anchors = "".join(f'<a class="mono figure-link" href="{h(u)}">{h(label)}</a>' for label, u in links)
-    return f"""<article class="figure-card selected-card link-card reveal">
-        <a class="figure-thumb" href="{url}" tabindex="-1" aria-hidden="true"><img src="{h(thumb(item))}" alt="" width="760" height="400" loading="lazy"></a>
-        <span class="fig-caption"><span class="fc-no">Fig. {number:02d}</span><span class="fc-live">● {h(badge)}</span></span>
-        <span class="figure-body"><a class="figure-title" href="{url}">{h(item['title'])}</a><span class="figure-tldr">{h(item['tldr'])}</span><span class="figure-links">{anchors}</span></span>
-      </article>"""
+    anchors = "".join(f'<a class="mono figure-link" href="{h(u)}">{h(lbl)}</a>' for lbl, u in links)
+    return (
+        f'<article class="figure-card selected-card link-card reveal">'
+        f'<a class="figure-thumb" href="{url}" tabindex="-1" aria-hidden="true"><img src="{h(thumb(item))}" alt="" width="760" height="400" loading="lazy" decoding="async"></a>'
+        f'<span class="fig-caption"><span class="fc-no">Fig. {number:02d}</span><span class="fc-live">● {h(badge)}</span></span>'
+        f'<span class="figure-body"><a class="figure-title" href="{url}">{h(item["title"])}</a><span class="figure-tldr">{h(item["tldr"])}</span><span class="figure-links">{anchors}</span></span>'
+        "</article>"
+    )
 
 
 def selected_card(item: dict) -> str:
-    return f"""<article class="figure-card selected-card reveal">
-        <a class="figure-thumb" href="{h(page_url(item))}" tabindex="-1" aria-hidden="true"><img src="{h(thumb(item))}" alt="" width="760" height="400" loading="lazy"></a>
-        <span class="fig-caption"><span class="fc-no">{h(item['kicker'])}</span><span class="fc-live">{"● live" if page_url(item).startswith(SITE) else "● code"}</span></span>
-        <span class="figure-body"><a class="figure-title" href="{h(page_url(item))}">{h(item['title'])}</a><span class="figure-tldr">{h(item['tldr'])}</span><a class="mono figure-link" href="{h(item['link_url'])}">{h(item['link'])}</a></span>
-      </article>"""
+    live = "● live" if page_url(item).startswith(SITE) else "● code"
+    return (
+        f'<article class="figure-card selected-card reveal">'
+        f'<a class="figure-thumb" href="{h(page_url(item))}" tabindex="-1" aria-hidden="true"><img src="{h(thumb(item))}" alt="" width="760" height="400" decoding="async"></a>'
+        f'<span class="fig-caption"><span class="fc-no">{h(item["kicker"])}</span><span class="fc-live">{live}</span></span>'
+        f'<span class="figure-body"><a class="figure-title" href="{h(page_url(item))}">{h(item["title"])}</a><span class="figure-tldr">{h(item["tldr"])}</span><a class="mono figure-link" href="{h(item["link_url"])}">{h(item["link"])}</a></span>'
+        "</article>"
+    )
 
 
 def section(sec: dict, start: int) -> tuple[str, int]:
     items = sec["items"]
-    cards = []
-    n = start
+    cards, n = [], start
     for i, item in enumerate(items):
         n += 1
         if sec.get("linked"):
             cards.append(link_card(item, n))
             continue
         if item.get("more"):
-            raise SystemExit(f"{item['slug']}: \"more\" links need a section with \"linked\": true")
+            raise SystemExit(f'{item["slug"]}: "more" links need a section with "linked": true')
         closing = sec.get("plate") and i == len(items) - 1 and len(items) > 2 and (len(items) - 2) % 3 == 0
         cards.append(card(item, n, plate=bool(sec.get("plate") and (i == 0 or closing)), flip=bool(closing)))
     grid = "figure-grid figure-grid-2" if sec.get("grid2") else "figure-grid"
-    observatory = '<div class="observatory" data-observatory="full"></div>\n  ' if sec["id"] == "factories" else ""
-    markup = f"""
+    obs = '<div class="observatory" data-observatory="full"></div>\n  ' if sec["id"] == "factories" else ""
+    return f"""
 <section class="section" id="{h(sec['id'])}">
   <div class="asterism mono reveal" aria-hidden="true">✻&nbsp;&nbsp;✻&nbsp;&nbsp;✻</div>
   <div class="section-head reveal">
@@ -124,29 +223,20 @@ def section(sec: dict, start: int) -> tuple[str, int]:
     <h2>{sec['title_html']}</h2>
     <p class="section-sub">{h(sec['sub'])}</p>
   </div>
-  {observatory}<div class="{grid}">
+  {obs}<div class="{grid}">
     {''.join(cards)}
   </div>
-</section>"""
-    return markup, n
+</section>""", n
 
 
 def json_ld(data: dict) -> str:
     person = {
-        "@type": "Person",
-        "@id": f"{HOME}#person",
-        "name": NAME,
-        "jobTitle": JOB_TITLE,
-        "url": HOME,
-        "sameAs": SAME_AS + [SITE],
-        "alumniOf": {"@type": "CollegeOrUniversity", "name": "University of Houston"},
+        "@type": "Person", "@id": f"{HOME}#person", "name": NAME, "jobTitle": JOB_TITLE, "url": HOME,
+        "sameAs": SAME_AS + [SITE], "alumniOf": {"@type": "CollegeOrUniversity", "name": "University of Houston"},
         "knowsAbout": ["AI agent sandboxes", "CI and build acceleration", "Computational genomics", "Machine learning", "Computer vision", "Physics"],
     }
     works = [data["featured"]] + data["selected"] + [i for sec in data["sections"] for i in sec["items"]]
-    parts = [
-        {"@type": "CreativeWork", "name": i["title"], "url": page_url(i), "description": i["tldr"], "author": {"@id": f"{HOME}#person"}}
-        for i in works
-    ]
+    parts = [{"@type": "CreativeWork", "name": i["title"], "url": page_url(i), "description": i["tldr"], "author": {"@id": f"{HOME}#person"}} for i in works]
     graph = {
         "@context": "https://schema.org",
         "@graph": [
@@ -159,99 +249,30 @@ def json_ld(data: dict) -> str:
 
 
 def render(data: dict) -> str:
-    sections = []
-    n = 0
+    sections, n = [], 0
     for sec in data["sections"]:
         markup, n = section(sec, n)
         sections.append(markup)
     all_urls = [page_url(i) for i in data["selected"]] + [data["featured"]["url"]] + [page_url(i) for s in data["sections"] for i in s["items"]]
     total_pages = len({u for u in all_urls if u.startswith(SITE)})
-    toc = "".join(
-        f"""<li><a href="#{h(s['id'])}"><span class="toc-no">§{s['no'][-2:]}</span><span class="toc-t">{h(s['toc'])}</span><span class="toc-dots"></span><span class="toc-n">{len(s['items']):02d}</span></a></li>"""
-        for s in data["sections"]
-    )
-    selected = "".join(selected_card(i) for i in data["selected"])
+    toc = "".join(f'<li><a href="#{h(s["id"])}"><span class="toc-no">§{s["no"][-2:]}</span><span class="toc-t">{h(s["toc"])}</span><span class="toc-dots"></span><span class="toc-n">{len(s["items"]):02d}</span></a></li>' for s in data["sections"])
     f = data["featured"]
-    # The revision date comes from the data, never the clock: CI diffs the generated files.
     updated = date.fromisoformat(data["updated"])
-    description = f"Writing and live experiments by {NAME} ({TITLE}) on agent sandboxes, CI, genomics, and physics."
-    return f"""<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#f6f1e6">
-<meta name="color-scheme" content="light">
-<title>Yossi Eliaz — Collected works: writing &amp; experiments</title>
-<meta name="description" content="{h(description)}">
-<meta name="author" content="Yossi Eliaz">
-<link rel="canonical" href="{SITE}">
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="Yossi Eliaz">
-<meta property="og:title" content="Yossi Eliaz — Collected works: writing &amp; experiments">
-<meta property="og:description" content="Notes, measurements, and live experiments from building difficult systems: agent sandboxes, CI, genomics, and physics.">
-<meta property="og:url" content="{SITE}">
-<meta property="og:image" content="{og_image()}">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Yossi Eliaz, Writing &amp; experiments">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:site" content="@YossiEliaz">
-<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<link rel="alternate" type="text/markdown" href="{SITE}llms.txt" title="Agent index">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&amp;family=Spectral:ital,wght@0,300;0,400;0,500;1,300;1,400&amp;family=IBM+Plex+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css">
-<link rel="stylesheet" href="css/visuals.css">
-<link rel="alternate" type="application/rss+xml" title="{h(NAME)} — Collected Works RSS" href="{SITE}feed.xml">
-<script type="application/ld+json">{json_ld(data)}</script>
-</head>
-<body class="no-js">
-
-<a class="skip-link mono" href="#main">Skip to content</a>
-
-<svg class="grain-defs" width="0" height="0" aria-hidden="true">
-  <filter id="grain"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter>
-</svg>
-<div class="grain" aria-hidden="true"></div>
-
-<header class="masthead">
-  <div class="masthead-inner">
-    <a class="mono mast-id" href="{SITE}">Y.&nbsp;Eliaz — Collected&nbsp;Works</a>
-    <nav class="mast-nav mono" aria-label="Primary">
-      <a href="#work">Work</a>
-      <a href="#factories">§01 Factories</a>
-      <a href="#writing">§02 Agents</a>
-      <a href="#science">§03 Papers</a>
-      <a href="#essays">§04 Essays</a>
-      <a href="#talks">§05 Talks</a>
-      <a class="mast-feature" href="{SITE}the-living-layer/">THE LIVING LAYER</a>
-      <a href="{HOME}">Profile&nbsp;↗</a>
-      <a class="mast-gh" href="https://github.com/zozo123">GitHub&nbsp;↗</a>
-    </nav>
-  </div>
-</header>
-
-<main id="main">
-
+    main_html = f"""<main id="main">
 <section class="hero" aria-labelledby="hero-name">
   <div class="hero-rule mono reveal in-load">
-    <span class="hr-tag">eliaz : 2026 · living preprint · v3</span>
-    <span class="hero-rule-line"></span>
+    <span class="hr-tag">eliaz : 2026 · living preprint · v3</span><span class="hero-rule-line"></span>
     <time id="updated" datetime="{updated.isoformat()}"><span class="hr-word">Updated </span>{MONTHS[updated.month - 1]} {updated.day}, {updated.year}</time>
   </div>
-
   <h1 class="hero-title" id="hero-name">
     <span class="ht-line reveal in-load d1">Yossi</span>
-    <span class="ht-line hero-title-row reveal in-load d2">
-      <em>Eliaz</em>
-      <span class="hero-portrait" aria-hidden="true">
-        <img src="https://media.giphy.com/media/9zXG9hZsLAa3x4xEaV/giphy.gif" alt="" width="256" height="256" fetchpriority="high">
+    <span class="hero-title-row">
+      <em class="ht-line reveal in-load d2">Eliaz</em>
+      <span class="hero-portrait reveal in-load d3" aria-hidden="true">
+        <picture><source srcset="assets/yossi.webp" type="image/webp"><img src="assets/yossi.jpg" alt="" width="240" height="240" decoding="async"></picture>
       </span>
     </span>
   </h1>
-
   <div class="hero-meta">
     <div class="hero-left reveal in-load d3">
       <p class="hero-abstract">
@@ -271,7 +292,6 @@ def render(data: dict) -> str:
         <a href="{HOME}">Professional site</a><sup>6</sup>
       </div>
     </div>
-
     <nav class="toc reveal in-load d4" aria-label="Contents">
       <span class="mono toc-head">Contents</span>
       <ol class="mono">
@@ -281,24 +301,19 @@ def render(data: dict) -> str:
       </ol>
     </nav>
   </div>
-
   <div class="hero-stats reveal in-load d5">
     <div class="stat"><span class="stat-n" data-count="{total_pages}">{total_pages}</span><span class="mono stat-l">live pages here</span></div>
     <div class="stat"><span class="stat-n" data-count="{YEARS_ON_GITHUB}" data-live="years">{YEARS_ON_GITHUB}</span><span class="mono stat-l">years on GitHub</span></div>
   </div>
 </section>
-
 <section class="section selected" id="work" aria-labelledby="work-title">
   <div class="section-head reveal">
     <span class="mono section-no">✦ Selected work</span>
     <h2 id="work-title">Now <em>building</em></h2>
     <p class="section-sub">Systems for coding agents, and one genome-scale measurement. Each states its limits.</p>
   </div>
-  <div class="figure-grid">
-    {selected}
-  </div>
+  <div class="figure-grid">{"".join(selected_card(i) for i in data["selected"])}</div>
 </section>
-
 <div class="mission">
   <div class="mission-copy">
     <div class="mission-kicker">THESIS 001 • 2026</div>
@@ -310,7 +325,6 @@ def render(data: dict) -> str:
     <div class="mission-meta">ESSAY • HYPOTHESIS • SINGLE FILE</div>
   </div>
 </div>
-
 <section class="latest" id="latest">
   <div class="latest-inner">
     <div class="latest-body reveal">
@@ -320,13 +334,12 @@ def render(data: dict) -> str:
       <a class="mono read-cta" href="{h(f['url'])}">Read it live&nbsp;→</a>
     </div>
     <a class="latest-plate reveal" href="{h(f['url'])}">
-      <img src="assets/thumbs/{h(f['slug'])}.jpg" alt="{h(f['title'])}: live page" width="760" height="475" loading="lazy">
+      <img src="assets/thumbs/{h(f['slug'])}.jpg" alt="{h(f['title'])}: live page" width="760" height="475" loading="lazy" decoding="async">
       <span class="mono plate-caption">Fig. 00 — captured live</span>
     </a>
   </div>
 </section>
-{''.join(sections)}
-
+{"".join(sections)}
 <section class="section" id="stats">
   <div class="asterism mono reveal" aria-hidden="true">✻&nbsp;&nbsp;✻&nbsp;&nbsp;✻</div>
   <div class="section-head reveal">
@@ -336,93 +349,58 @@ def render(data: dict) -> str:
   </div>
   <div class="stats-cards reveal">
     <a href="https://stackoverflow.com/users/1031417/0x90" class="stat-embed">
-      <img src="https://github-readme-stackoverflow.vercel.app/?userID=1031417&amp;layout=compact" alt="Stack Overflow profile of 0x90" width="495" height="195" loading="lazy">
+      <img src="https://github-readme-stackoverflow.vercel.app/?userID=1031417&amp;layout=compact" alt="Stack Overflow profile of 0x90" width="495" height="195" loading="lazy" decoding="async">
       <span class="mono">Stack Overflow — 0x90</span>
     </a>
     <a href="https://github.com/zozo123" class="stat-embed">
-      <img src="https://github-readme-streak-stats-six-orcin.vercel.app/?user=zozo123&amp;mode=weekly&amp;date_format=M%20j%5B%2C%20Y%5D" alt="GitHub weekly contribution streak for zozo123" width="495" height="195" loading="lazy">
+      <img src="https://github-readme-streak-stats-six-orcin.vercel.app/?user=zozo123&amp;mode=weekly&amp;date_format=M%20j%5B%2C%20Y%5D" alt="GitHub weekly contribution streak for zozo123" width="495" height="195" loading="lazy" decoding="async">
       <span class="mono">GitHub streak — weekly</span>
     </a>
   </div>
 </section>
-
-</main>
-
-<footer class="colophon">
-  <div class="asterism mono" aria-hidden="true">✻&nbsp;&nbsp;✻&nbsp;&nbsp;✻</div>
-  <p class="colophon-sign">Build → measure → <em>write it down.</em></p>
-  <nav class="colophon-links mono" aria-label="Profiles">
-    <a href="{HOME}">Professional site</a>
-    <a href="https://github.com/zozo123">GitHub</a>
-    <a href="https://www.linkedin.com/in/yossi-eliaz/">LinkedIn</a>
-    <a href="https://scholar.google.com/citations?user=NL1ZyOgAAAAJ&amp;hl=en">Scholar</a>
-    <a href="https://x.com/YossiEliaz">𝕏</a>
-  </nav>
-  <p class="mono colophon-note">Set in Fraunces, Spectral &amp; IBM Plex Mono · figures are live captures or share cards · © Yossi Eliaz</p>
-</footer>
-
-<script src="js/main.js"></script>
-<script defer src="js/observatory.js"></script>
-</body>
-</html>
-"""
+</main>"""
+    extra_head = (
+        '<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">'
+        '<meta property="og:image:alt" content="Yossi Eliaz, Writing &amp; experiments"><meta name="twitter:site" content="@YossiEliaz">'
+        f'<link rel="alternate" type="text/markdown" href="{SITE}llms.txt" title="Agent index">'
+        f'<link rel="alternate" type="application/rss+xml" title="{h(NAME)} — Collected Works RSS" href="{SITE}feed.xml">'
+    )
+    grain = '<svg class="grain-defs" width="0" height="0" aria-hidden="true"><filter id="grain"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter></svg><div class="grain" aria-hidden="true"></div>'
+    return html_shell(
+        title="Yossi Eliaz — Collected works: writing & experiments",
+        description=f"Writing and live experiments by {NAME} ({TITLE}) on agent sandboxes, CI, genomics, and physics.",
+        canonical=SITE,
+        og_type="website",
+        og_image_url=og_image(),
+        json_ld_str=json_ld(data),
+        body_cls="no-js",
+        extra_head=extra_head,
+        pre_main=grain,
+        main_html=main_html,
+        scripts=["js/main.js", "js/observatory.js"],
+        footer_links=True,
+        footer_note="Set in Fraunces, Spectral &amp; IBM Plex Mono · figures are live captures or share cards · © Yossi Eliaz",
+    )
 
 
 def not_found() -> str:
-    """GitHub Pages serves this file, with status 404, for any missing path, so every link is absolute."""
-    return f"""<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#f6f1e6">
-<meta name="color-scheme" content="light">
-<meta name="robots" content="noindex">
-<title>Not found · {NAME}</title>
-<meta name="description" content="Nothing is published at this address on {h(NAME)}'s writing site.">
-<link rel="icon" href="{SITE}assets/favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&amp;family=Spectral:ital,wght@0,300;0,400;0,500;1,300;1,400&amp;family=IBM+Plex+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="{SITE}css/style.css">
-</head>
-<body class="page-404">
-
-<a class="skip-link mono" href="#main">Skip to content</a>
-
-<header class="masthead">
-  <div class="masthead-inner">
-    <a class="mono mast-id" href="{SITE}">Y.&nbsp;Eliaz — Collected&nbsp;Works</a>
-    <nav class="mast-nav mono" aria-label="Primary">
-      <a href="{SITE}#work">Work</a>
-      <a href="{HOME}">Profile&nbsp;↗</a>
-      <a class="mast-gh" href="https://github.com/zozo123">GitHub&nbsp;↗</a>
-    </nav>
-  </div>
-</header>
-
-<main id="main" class="hero not-found">
-  <div class="hero-rule mono">
-    <span class="hr-tag">Error 404 · not found</span>
-    <span class="hero-rule-line"></span>
-  </div>
+    return html_shell(
+        title=f"Not found · {NAME}",
+        description=f"Nothing is published at this address on {NAME}'s writing site.",
+        robots="noindex",
+        prefix=SITE,
+        nav_prefix=SITE,
+        body_cls="page-404",
+        compact_nav=True,
+        main_html=f"""<main id="main" class="hero not-found">
+  <div class="hero-rule mono"><span class="hr-tag">Error 404 · not found</span><span class="hero-rule-line"></span></div>
   <h1 class="hero-title">Not <em>found.</em></h1>
   <p class="section-sub">Nothing is published at this address. The page may have moved, or the link may be mistyped.</p>
   <nav class="hero-affil mono" aria-label="Where to go next">
-    <a href="{SITE}">Collected works</a>
-    <a href="{HOME}">Professional site</a>
-    <a href="{SITE}sitemap.xml">Sitemap</a>
-    <a href="{SITE}llms.txt">llms.txt</a>
+    <a href="{SITE}">Collected works</a><a href="{HOME}">Professional site</a><a href="{SITE}sitemap.xml">Sitemap</a><a href="{SITE}llms.txt">llms.txt</a>
   </nav>
-</main>
-
-<footer class="colophon">
-  <div class="asterism mono" aria-hidden="true">✻&nbsp;&nbsp;✻&nbsp;&nbsp;✻</div>
-  <p class="mono colophon-note">© {NAME}</p>
-</footer>
-</body>
-</html>
-"""
+</main>""",
+    )
 
 
 def sitemap(data: dict) -> str:
@@ -439,17 +417,12 @@ def sitemap(data: dict) -> str:
 
 def llms(data: dict) -> str:
     lines = [
-        f"# {NAME}: Writing & experiments",
-        "",
-        f"> {NAME} — {TITLE}. Current work: AI execution infrastructure (agent sandboxes, CI runners, caching, build acceleration), GTM strategy, and technical partnerships at Incredibuild / islo.dev. Earlier work: computational genomics (3D genome, Hi-C, ENCODE pipelines, CRISPR), autonomous-driving perception at Mobileye, and physics (PhD, University of Houston). Senior Lecturer at HIT.",
-        "",
-        f"This site collects Yossi Eliaz's writing, field guides, and live experiments. Professional profile, CV, and publications: {HOME} (research index: {HOME}research/).",
-        "",
-        "## Selected work",
-        "",
+        f"# {NAME}: Writing & experiments", "",
+        f"> {NAME} — {TITLE}. Current work: AI execution infrastructure (agent sandboxes, CI runners, caching, build acceleration), GTM strategy, and technical partnerships at Incredibuild / islo.dev. Earlier work: computational genomics (3D genome, Hi-C, ENCODE pipelines, CRISPR), autonomous-driving perception at Mobileye, and physics (PhD, University of Houston). Senior Lecturer at HIT.", "",
+        f"This site collects Yossi Eliaz's writing, field guides, and live experiments. Professional profile, CV, and publications: {HOME} (research index: {HOME}research/).", "",
+        "## Selected work", "", *[f"- [{i['title']}]({page_url(i)}): {i['tldr']}" for i in data["selected"]],
+        "", "## Featured essay", "", f"- [{data['featured']['title']}]({data['featured']['url']}): {data['featured']['tldr']}",
     ]
-    lines += [f"- [{i['title']}]({page_url(i)}): {i['tldr']}" for i in data["selected"]]
-    lines += ["", f"## Featured essay", "", f"- [{data['featured']['title']}]({data['featured']['url']}): {data['featured']['tldr']}"]
     for sec in data["sections"]:
         lines += ["", f"## {sec['toc']}", ""]
         for i in sec["items"]:
@@ -460,25 +433,20 @@ def llms(data: dict) -> str:
 
 
 def _rfc2822(iso_day: str) -> str:
-    dt = datetime.fromisoformat(f"{iso_day}T00:00:00+00:00").astimezone(timezone.utc)
-    return format_datetime(dt, usegmt=True)
+    return format_datetime(datetime.fromisoformat(f"{iso_day}T00:00:00+00:00").astimezone(timezone.utc), usegmt=True)
 
 
 def feed(articles: list[dict], updated_iso: str) -> str:
-    """Deterministic RSS 2.0 feed for the canonical factory & systems essays."""
-    items = []
-    for art in sorted(articles, key=lambda a: a["date"], reverse=True):
-        url = f"{SITE}{art['slug']}/"
-        items.append(
-            f"""    <item>
+    items = "\n".join(
+        f"""    <item>
       <title>{h(art['title'])}</title>
-      <link>{h(url)}</link>
-      <guid isPermaLink="true">{h(url)}</guid>
+      <link>{h(SITE + art['slug'] + '/')}</link>
+      <guid isPermaLink="true">{h(SITE + art['slug'] + '/')}</guid>
       <pubDate>{h(_rfc2822(art['date']))}</pubDate>
       <description>{h(art['standfirst'])}</description>
     </item>"""
-        )
-    joined = "\n".join(items)
+        for art in sorted(articles, key=lambda a: a["date"], reverse=True)
+    )
     return f"""<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
@@ -489,7 +457,7 @@ def feed(articles: list[dict], updated_iso: str) -> str:
     <lastBuildDate>{h(_rfc2822(updated_iso))}</lastBuildDate>
     <atom:link href="{SITE}feed.xml" rel="self" type="application/rss+xml" />
     <atom:link href="{HOME}updates/index.xml" rel="alternate" type="application/rss+xml" />
-{joined}
+{items}
   </channel>
 </rss>
 """
@@ -497,17 +465,18 @@ def feed(articles: list[dict], updated_iso: str) -> str:
 
 def main() -> None:
     data = json.loads((ROOT / "data" / "works.json").read_text(encoding="utf-8"))
-    articles_written = build_articles.build_all()
+    articles = build_articles.ARTICLES
+    for idx, art in enumerate(articles):
+        out = ROOT / art["slug"] / "index.html"
+        out.parent.mkdir(parents=True, exist_ok=True)
+        out.write_text(build_articles.render_article(art, idx, articles, html_shell), encoding="utf-8")
     (ROOT / "index.html").write_text(render(data), encoding="utf-8")
     (ROOT / "404.html").write_text(not_found(), encoding="utf-8")
     (ROOT / "sitemap.xml").write_text(sitemap(data), encoding="utf-8")
     (ROOT / "llms.txt").write_text(llms(data), encoding="utf-8")
-    (ROOT / "feed.xml").write_text(feed(build_articles.ARTICLES, data["updated"]), encoding="utf-8")
+    (ROOT / "feed.xml").write_text(feed(articles, data["updated"]), encoding="utf-8")
     (ROOT / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {SITE}sitemap.xml\n", encoding="utf-8")
-    print(
-        "wrote index.html, 404.html, sitemap.xml, llms.txt, feed.xml, robots.txt "
-        f"+ {len(articles_written)} article pages"
-    )
+    print(f"wrote index.html, 404.html, sitemap.xml, llms.txt, feed.xml, robots.txt + {len(articles)} article pages")
 
 
 if __name__ == "__main__":

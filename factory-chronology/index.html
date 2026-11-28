@@ -4,17 +4,13 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#f6f1e6">
+<meta name="color-scheme" content="light">
 <title>History &amp; Lineage: Sandboxes to Liquid SWFactory — Yossi Eliaz</title>
 <meta name="description" content="Tracing how upstream execution isolation, durable Factory Cells, Liquid Annealing, forkable sandboxes, and formal verification evolved across public commits and papers.">
 <meta name="author" content="Yossi Eliaz">
 <link rel="canonical" href="https://zozo123.github.io/factory-chronology/">
-<meta property="og:type" content="article">
-<meta property="og:site_name" content="Yossi Eliaz">
-<meta property="og:title" content="History &amp; Lineage: Airflow Sandboxes to Liquid SWFactory &amp; ForgeFS">
-<meta property="og:description" content="Tracing how upstream execution isolation, durable Factory Cells, Liquid Annealing, forkable sandboxes, and formal verification evolved across public commits and papers.">
-<meta property="og:url" content="https://zozo123.github.io/factory-chronology/">
-<meta property="og:image" content="https://zozo123.github.io/assets/og/chronology-card.png">
-<meta name="twitter:card" content="summary_large_image">
+<meta property="og:type" content="article"><meta property="og:site_name" content="Yossi Eliaz"><meta property="og:title" content="History &amp; Lineage: Airflow Sandboxes to Liquid SWFactory &amp; ForgeFS"><meta property="og:description" content="Tracing how upstream execution isolation, durable Factory Cells, Liquid Annealing, forkable sandboxes, and formal verification evolved across public commits and papers."><meta property="og:url" content="https://zozo123.github.io/factory-chronology/">
+<meta property="og:image" content="https://zozo123.github.io/assets/og/chronology-card.png"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -29,10 +25,7 @@
   <div class="masthead-inner">
     <a class="mono mast-id" href="../">Y.&nbsp;Eliaz — Collected&nbsp;Works</a>
     <nav class="mast-nav mono" aria-label="Primary">
-      <a href="../#factories">§01 Factories</a>
-      <a href="../#writing">§02 Agents</a>
-      <a href="../#science">§03 Papers</a>
-      <a href="../#talks">§05 Talks</a>
+      <a href="../#work">Work</a><a href="../#factories">§01 Factories</a><a href="../#writing">§02 Agents</a><a href="../#science">§03 Papers</a><a href="../#essays">§04 Essays</a><a href="../#talks">§05 Talks</a><a class="mast-feature" href="https://zozo123.github.io/the-living-layer/">THE LIVING LAYER</a>
       <a href="https://yossieliaz.netlify.app/">Profile&nbsp;↗</a>
       <a class="mast-gh" href="https://github.com/zozo123">GitHub&nbsp;↗</a>
     </nav>
@@ -46,12 +39,9 @@
   <div class="article-meta-bar"><span><strong>Author:</strong> Yossi Eliaz</span> &nbsp;·&nbsp; <span><strong>Scope note:</strong> Git author dates record repository history cleanly, distinct from external product launches</span></div>
   <article class="article-body">
     <p>Public intellectual history is clearest when primary commits, upstream pull requests, peer-reviewed publications, and conference papers sit side by side without conflating internal proprietary work and public research.</p>
-
 <blockquote>Note on dates: commit timestamps cited below are verified <strong>Git author dates</strong> in public repositories (<code>zozo123/*</code>, <code>apache/airflow</code>, <code>bazelbuild/bazel</code>), recorded honestly alongside public conference and arXiv timestamps rather than claimed as legal priority over third-party launches.</blockquote>
-
 <h2>Interactive Stack &amp; Public Chronology Explorer</h2>
 <div class="observatory" data-observatory="arch"></div>
-
 <h2>Verified progression across layers</h2>
 <ol>
   <li><strong>Stage 1 — Upstream Isolation &amp; Build Determinism:</strong> Landed <a href="https://github.com/apache/airflow/pull/68847"><code>SandboxToolset (#68847)</code></a> in Apache Airflow (Aug 13, 2026) plus Islo/Boat/OpenSandbox/OpenShell backends, <a href="https://github.com/zozo123/zozo123/blob/main/UPSTREAM.md#bazelbuildbazel--7-landed-via-copybara">Bazel Copybara reproducibility fixes</a>, and 66 PRs in OpenClaw Crabbox.</li>
@@ -60,9 +50,7 @@
   <li><strong>Stage 4 — Forkable Compute, Four Doors &amp; Formal Proof Suites:</strong> Authored <a href="https://arxiv.org/abs/2607.09689"><code>arXiv:2607.09689</code></a>, Cambridge SRG speculative papers (Oct 13–15), live <a href="https://github.com/zozo123/ariflow-swfactory/commit/c4ee502c3845bfb0ea1234d6c32cce7e7f71b3bc"><code>fork_wave</code></a> execution (Oct 16), Zenity NYC verification boundary paper (Oct 21), <a href="https://github.com/zozo123/forgefs">ForgeFS v0.4.0</a> concurrent stale-read refusal, and <a href="https://zozo123.github.io/deltaos-gym/">DeltaOS Gym</a> CBMC/eBPF grading.</li>
 </ol>
   </article>
-  <nav class="series-nav" aria-label="Series navigation">
-    <a class="series-link" href="../software-factory-glossary/"><span class="series-dir">← Previous</span><span class="series-title">Software Factory Glossary: Cells vs. Sandboxes vs. Machines</span></a><a class="series-link" href="../#factories"><span class="series-dir">↑ Index</span><span class="series-title">Collected Works &amp; Observatory</span></a><a class="series-link" href="../evidence-and-authority/"><span class="series-dir">Next →</span><span class="series-title">Evidence, Verification &amp; Publication Boundaries</span></a>
-  </nav>
+  <nav class="series-nav" aria-label="Series navigation"><a class="series-link" href="../software-factory-glossary/"><span class="series-dir">← Previous</span><span class="series-title">Software Factory Glossary: Cells vs. Sandboxes vs. Machines</span></a><a class="series-link" href="../#factories"><span class="series-dir">↑ Index</span><span class="series-title">Collected Works &amp; Observatory</span></a><a class="series-link" href="../evidence-and-authority/"><span class="series-dir">Next →</span><span class="series-title">Evidence, Verification &amp; Publication Boundaries</span></a></nav>
 </main>
 <footer class="colophon">
   <div class="asterism mono" aria-hidden="true">✻&nbsp;&nbsp;✻&nbsp;&nbsp;✻</div>

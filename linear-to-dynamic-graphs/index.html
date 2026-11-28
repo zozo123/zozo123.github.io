@@ -4,17 +4,13 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#f6f1e6">
+<meta name="color-scheme" content="light">
 <title>Linear Pipelines to Dynamic Execution Graphs — Yossi Eliaz</title>
 <meta name="description" content="Why generating per-issue Airflow DAG Python files breaks at scale — and how fixed lifecycle graphs host validated Plan.work DAGs and speculative fork waves.">
 <meta name="author" content="Yossi Eliaz">
 <link rel="canonical" href="https://zozo123.github.io/linear-to-dynamic-graphs/">
-<meta property="og:type" content="article">
-<meta property="og:site_name" content="Yossi Eliaz">
-<meta property="og:title" content="From Linear Pipelines to Dynamic Graphs &amp; Forkable Compute">
-<meta property="og:description" content="Why generating per-issue Airflow DAG Python files breaks at scale — and how fixed lifecycle graphs host validated Plan.work DAGs and speculative fork waves.">
-<meta property="og:url" content="https://zozo123.github.io/linear-to-dynamic-graphs/">
-<meta property="og:image" content="https://zozo123.github.io/assets/og/dynamic-graphs-card.png">
-<meta name="twitter:card" content="summary_large_image">
+<meta property="og:type" content="article"><meta property="og:site_name" content="Yossi Eliaz"><meta property="og:title" content="From Linear Pipelines to Dynamic Graphs &amp; Forkable Compute"><meta property="og:description" content="Why generating per-issue Airflow DAG Python files breaks at scale — and how fixed lifecycle graphs host validated Plan.work DAGs and speculative fork waves."><meta property="og:url" content="https://zozo123.github.io/linear-to-dynamic-graphs/">
+<meta property="og:image" content="https://zozo123.github.io/assets/og/dynamic-graphs-card.png"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -29,10 +25,7 @@
   <div class="masthead-inner">
     <a class="mono mast-id" href="../">Y.&nbsp;Eliaz — Collected&nbsp;Works</a>
     <nav class="mast-nav mono" aria-label="Primary">
-      <a href="../#factories">§01 Factories</a>
-      <a href="../#writing">§02 Agents</a>
-      <a href="../#science">§03 Papers</a>
-      <a href="../#talks">§05 Talks</a>
+      <a href="../#work">Work</a><a href="../#factories">§01 Factories</a><a href="../#writing">§02 Agents</a><a href="../#science">§03 Papers</a><a href="../#essays">§04 Essays</a><a href="../#talks">§05 Talks</a><a class="mast-feature" href="https://zozo123.github.io/the-living-layer/">THE LIVING LAYER</a>
       <a href="https://yossieliaz.netlify.app/">Profile&nbsp;↗</a>
       <a class="mast-gh" href="https://github.com/zozo123">GitHub&nbsp;↗</a>
     </nav>
@@ -46,41 +39,9 @@
   <div class="article-meta-bar"><span><strong>Author:</strong> Yossi Eliaz</span> &nbsp;·&nbsp; <span><strong>References:</strong> Airflow Summit 2026 · Cambridge SRG · Oct 2026 commits dada479, c4ee502</span> &nbsp;·&nbsp; <span><strong>Docs:</strong> <a href="https://github.com/zozo123/ariflow-swfactory/blob/main/docs/lifecycle.md">lifecycle.md</a> · <a href="https://github.com/zozo123/cam-talk-london-26/tree/main/speculative-sandboxes">Cambridge papers</a></span></div>
   <article class="article-body">
     <p>Early AI coding loops look linear: prompt, edit, test, pray. Yet real repository work splits cleanly into independent leaves — tests, schema updates, docs, isolated adapters — while the <em>governance lifecycle</em> (intake, human intent gate, plan gate, build/review, delivery, cleanup) must remain predictable. Dynamically rewriting Airflow Python DAG files for every issue creates scheduler churn and unbounded DAG cardinality.</p>
-
-<figure class="diagram-figure"><svg viewBox="0 0 820 245" role="img" aria-label="Fixed Airflow Lifecycle Graph Hosting Dynamic Plan.work Waves">
-  <rect width="820" height="245" fill="#191510"/>
-  <text x="26" y="30" fill="#e8b75a" font-family="IBM Plex Mono, monospace" font-size="11">FIXED AIRFLOW CONTROL PLANE (airflow_home · DAG id = blueprint.name)</text>
-  <g font-family="IBM Plex Mono, monospace" font-size="11" fill="#f6f1e6">
-    <rect x="26" y="46" width="84" height="36" fill="#241f18" stroke="#6f6657"/><text x="42" y="68">intent</text>
-    <line x1="110" y1="64" x2="132" y2="64" stroke="#b8892c" stroke-width="1.5"/>
-    <rect x="132" y="46" width="102" height="36" fill="#241f18" stroke="#7ef0c2"/><text x="145" y="68" fill="#7ef0c2">gate_intent</text>
-    <line x1="234" y1="64" x2="256" y2="64" stroke="#b8892c" stroke-width="1.5"/>
-    <rect x="256" y="46" width="110" height="36" fill="#241f18" stroke="#6f6657"/><text x="272" y="68">spec + plan</text>
-    <line x1="366" y1="64" x2="388" y2="64" stroke="#b8892c" stroke-width="1.5"/>
-    <rect x="388" y="46" width="102" height="36" fill="#241f18" stroke="#7ef0c2"/><text x="404" y="68" fill="#7ef0c2">gate_plan</text>
-    <line x1="490" y1="64" x2="512" y2="64" stroke="#b8892c" stroke-width="1.5"/>
-    <rect x="512" y="46" width="134" height="36" fill="#2b1b18" stroke="#c23a1e"/><text x="526" y="68" fill="#ff806f">build_and_test</text>
-    <line x1="646" y1="64" x2="668" y2="64" stroke="#b8892c" stroke-width="1.5"/>
-    <rect x="668" y="46" width="126" height="36" fill="#241f18" stroke="#e8b75a"/><text x="682" y="68">review + deliver</text>
-  </g>
-  <line x1="579" y1="82" x2="579" y2="114" stroke="#c23a1e" stroke-width="2" stroke-dasharray="4 3"/>
-  <rect x="64" y="114" width="692" height="108" fill="#211c15" stroke="#c23a1e" stroke-width="1.5"/>
-  <text x="82" y="138" fill="#ff806f" font-family="IBM Plex Mono, monospace" font-size="11">DATA-ONLY ISSUE GRAPH (Plan.work &lt;= 64 nodes · opt-in swfactory.fork_wave)</text>
-  <g font-family="IBM Plex Mono, monospace" font-size="11" fill="#f6f1e6">
-    <rect x="82" y="156" width="170" height="44" fill="#2d261e" stroke="#b8892c"/><text x="96" y="182">Wave 1: tests (root)</text>
-    <line x1="252" y1="178" x2="292" y2="165" stroke="#7ef0c2" stroke-width="1.5"/>
-    <line x1="252" y1="178" x2="292" y2="195" stroke="#7ef0c2" stroke-width="1.5"/>
-    <rect x="292" y="148" width="198" height="30" fill="#13221d" stroke="#7ef0c2"/><text x="304" y="167">Child fork A (HEAD==sha, noEnv)</text>
-    <rect x="292" y="184" width="198" height="30" fill="#13221d" stroke="#7ef0c2"/><text x="304" y="203">Child fork B (HEAD==sha, noEnv)</text>
-    <line x1="490" y1="163" x2="534" y2="178" stroke="#e8b75a" stroke-width="1.5"/>
-    <line x1="490" y1="199" x2="534" y2="178" stroke="#e8b75a" stroke-width="1.5"/>
-    <rect x="534" y="156" width="204" height="44" fill="#2d261e" stroke="#e8b75a"/><text x="548" y="182">Parent verifies &amp; delivers</text>
-  </g>
-</svg><figcaption class="diagram-caption">Fig. 2 — Fixed Airflow scheduling above data-only Plan.work DAGs (max 64 nodes) and opt-in swfactory.fork_wave child forks.</figcaption></figure>
-
+<figure class="diagram-figure"><svg viewBox="0 0 820 245" role="img" aria-label="Fixed Airflow Lifecycle Graph Hosting Dynamic Plan.work Waves"><rect width="820" height="245" fill="#191510"/><text x="26" y="30" fill="#e8b75a" font-family="IBM Plex Mono, monospace" font-size="11">FIXED AIRFLOW CONTROL PLANE (airflow_home · DAG id = blueprint.name)</text><rect x="26" y="46" width="84" height="36" fill="#241f18" stroke="#6f6657" stroke-width="1.5"/><text x="40" y="68" fill="#f6f1e6" font-family="IBM Plex Mono, monospace" font-size="11">intent</text><rect x="132" y="46" width="102" height="36" fill="#241f18" stroke="#7ef0c2" stroke-width="1.5"/><text x="146" y="68" fill="#7ef0c2" font-family="IBM Plex Mono, monospace" font-size="11">gate_intent</text><rect x="256" y="46" width="110" height="36" fill="#241f18" stroke="#6f6657" stroke-width="1.5"/><text x="270" y="68" fill="#f6f1e6" font-family="IBM Plex Mono, monospace" font-size="11">spec + plan</text><rect x="388" y="46" width="102" height="36" fill="#241f18" stroke="#7ef0c2" stroke-width="1.5"/><text x="402" y="68" fill="#7ef0c2" font-family="IBM Plex Mono, monospace" font-size="11">gate_plan</text><rect x="512" y="46" width="134" height="36" fill="#2b1b18" stroke="#c23a1e" stroke-width="1.5"/><text x="526" y="68" fill="#ff806f" font-family="IBM Plex Mono, monospace" font-size="11">build_and_test</text><rect x="668" y="46" width="126" height="36" fill="#241f18" stroke="#e8b75a" stroke-width="1.5"/><text x="682" y="68" fill="#f6f1e6" font-family="IBM Plex Mono, monospace" font-size="11">review + deliver</text><line x1="110" y1="64" x2="132" y2="64" stroke="#b8892c" stroke-width="1.5"/><line x1="234" y1="64" x2="256" y2="64" stroke="#b8892c" stroke-width="1.5"/><line x1="366" y1="64" x2="388" y2="64" stroke="#b8892c" stroke-width="1.5"/><line x1="490" y1="64" x2="512" y2="64" stroke="#b8892c" stroke-width="1.5"/><line x1="646" y1="64" x2="668" y2="64" stroke="#b8892c" stroke-width="1.5"/><line x1="579" y1="82" x2="579" y2="114" stroke="#c23a1e" stroke-width="2" stroke-dasharray="4 3"/><rect x="64" y="114" width="692" height="108" fill="#211c15" stroke="#c23a1e" stroke-width="1.5"/><text x="78" y="138" fill="#ff806f" font-family="IBM Plex Mono, monospace" font-size="11">DATA-ONLY ISSUE GRAPH (Plan.work &lt;= 64 nodes · opt-in swfactory.fork_wave)</text><rect x="82" y="156" width="170" height="44" fill="#2d261e" stroke="#b8892c" stroke-width="1.5"/><text x="96" y="182" fill="#f6f1e6" font-family="IBM Plex Mono, monospace" font-size="11">Wave 1: tests (root)</text><line x1="252" y1="178" x2="292" y2="165" stroke="#7ef0c2" stroke-width="1.5"/><line x1="252" y1="178" x2="292" y2="195" stroke="#7ef0c2" stroke-width="1.5"/><rect x="292" y="148" width="198" height="30" fill="#13221d" stroke="#7ef0c2" stroke-width="1.5"/><text x="306" y="167" fill="#f6f1e6" font-family="IBM Plex Mono, monospace" font-size="11">Child fork A (HEAD==sha, noEnv)</text><rect x="292" y="184" width="198" height="30" fill="#13221d" stroke="#7ef0c2" stroke-width="1.5"/><text x="306" y="203" fill="#f6f1e6" font-family="IBM Plex Mono, monospace" font-size="11">Child fork B (HEAD==sha, noEnv)</text><line x1="490" y1="163" x2="534" y2="178" stroke="#e8b75a" stroke-width="1.5"/><line x1="490" y1="199" x2="534" y2="178" stroke="#e8b75a" stroke-width="1.5"/><rect x="534" y="156" width="204" height="44" fill="#2d261e" stroke="#e8b75a" stroke-width="1.5"/><text x="548" y="182" fill="#f6f1e6" font-family="IBM Plex Mono, monospace" font-size="11">Parent verifies &amp; delivers</text></svg><figcaption class="diagram-caption">Fig. 2 — Fixed Airflow scheduling above data-only Plan.work DAGs (max 64 nodes) and opt-in swfactory.fork_wave child forks.</figcaption></figure>
 <h2>1. Fixed control graph, dynamic data graph</h2>
 <p>As documented in <a href="https://github.com/zozo123/ariflow-swfactory/blob/main/docs/lifecycle.md"><code>docs/lifecycle.md</code></a>, <code>swfactory</code> keeps the Airflow DAG topology constant per blueprint while validating each issue's <code>plan.json</code> as an explicit data DAG (<code>&lt;= 64</code> nodes, rejecting cycles, undeclared files, duplicate IDs, and missing dependencies). Work nodes declare a <code>parallel_safe</code> hint — always safe to serialize, or fanned out when admission gates pass.</p>
-
 <h2>2. Hard admission gates for fork waves</h2>
 <p>Codified in <a href="https://github.com/zozo123/ariflow-swfactory/commit/c4ee502c3845bfb0ea1234d6c32cce7e7f71b3bc">commit <code>c4ee502</code></a> (Oct 16, 2026) and generalized in the Cambridge companion papers (<a href="https://github.com/zozo123/cam-talk-london-26/blob/main/speculative-sandboxes/acceptance-aware-forkable-compute.pdf">Speculative Sandboxes</a> &amp; <a href="https://github.com/zozo123/cam-talk-london-26/blob/main/speculative-sandboxes/physics-guided/evidence-frontiers.pdf">Evidence Frontiers</a>), a wave only forks when every boundary holds:</p>
 <ul>
@@ -88,13 +49,10 @@
   <li><strong>Budget &amp; lease isolation:</strong> sibling leases expire no later than the stage TTL and carry deterministic idempotency keys.</li>
   <li><strong>Credential-free children:</strong> workers fork without publishing tokens (<code>noEnv</code>); only the parent verifies unified diffs and delivers.</li>
 </ul>
-
 <h2>Interactive Fork Count vs. Effective Evidence</h2>
 <div class="observatory" data-observatory="evidence"></div>
   </article>
-  <nav class="series-nav" aria-label="Series navigation">
-    <a class="series-link" href="../physics-of-software-factories/"><span class="series-dir">← Previous</span><span class="series-title">The Physics of Autonomous Engineering</span></a><a class="series-link" href="../#factories"><span class="series-dir">↑ Index</span><span class="series-title">Collected Works &amp; Observatory</span></a><a class="series-link" href="../software-factory-glossary/"><span class="series-dir">Next →</span><span class="series-title">Software Factory Glossary: Cells vs. Sandboxes vs. Machines</span></a>
-  </nav>
+  <nav class="series-nav" aria-label="Series navigation"><a class="series-link" href="../physics-of-software-factories/"><span class="series-dir">← Previous</span><span class="series-title">The Physics of Autonomous Engineering</span></a><a class="series-link" href="../#factories"><span class="series-dir">↑ Index</span><span class="series-title">Collected Works &amp; Observatory</span></a><a class="series-link" href="../software-factory-glossary/"><span class="series-dir">Next →</span><span class="series-title">Software Factory Glossary: Cells vs. Sandboxes vs. Machines</span></a></nav>
 </main>
 <footer class="colophon">
   <div class="asterism mono" aria-hidden="true">✻&nbsp;&nbsp;✻&nbsp;&nbsp;✻</div>

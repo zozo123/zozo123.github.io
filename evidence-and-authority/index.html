@@ -4,17 +4,13 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#f6f1e6">
+<meta name="color-scheme" content="light">
 <title>Evidence, Verification &amp; Publication Boundaries — Yossi Eliaz</title>
 <meta name="description" content="Why generating a candidate, running its verifier, and authorizing publication must occupy disjoint trust zones across SWFactory, ForgeFS, NYC Four Doors, and DeltaOS Gym.">
 <meta name="author" content="Yossi Eliaz">
 <link rel="canonical" href="https://zozo123.github.io/evidence-and-authority/">
-<meta property="og:type" content="article">
-<meta property="og:site_name" content="Yossi Eliaz">
-<meta property="og:title" content="Evidence, Verification &amp; Publication Boundaries">
-<meta property="og:description" content="Why generating a candidate, running its verifier, and authorizing publication must occupy disjoint trust zones across SWFactory, ForgeFS, NYC Four Doors, and DeltaOS Gym.">
-<meta property="og:url" content="https://zozo123.github.io/evidence-and-authority/">
-<meta property="og:image" content="https://zozo123.github.io/assets/og/evidence-authority-card.png">
-<meta name="twitter:card" content="summary_large_image">
+<meta property="og:type" content="article"><meta property="og:site_name" content="Yossi Eliaz"><meta property="og:title" content="Evidence, Verification &amp; Publication Boundaries"><meta property="og:description" content="Why generating a candidate, running its verifier, and authorizing publication must occupy disjoint trust zones across SWFactory, ForgeFS, NYC Four Doors, and DeltaOS Gym."><meta property="og:url" content="https://zozo123.github.io/evidence-and-authority/">
+<meta property="og:image" content="https://zozo123.github.io/assets/og/evidence-authority-card.png"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -29,10 +25,7 @@
   <div class="masthead-inner">
     <a class="mono mast-id" href="../">Y.&nbsp;Eliaz — Collected&nbsp;Works</a>
     <nav class="mast-nav mono" aria-label="Primary">
-      <a href="../#factories">§01 Factories</a>
-      <a href="../#writing">§02 Agents</a>
-      <a href="../#science">§03 Papers</a>
-      <a href="../#talks">§05 Talks</a>
+      <a href="../#work">Work</a><a href="../#factories">§01 Factories</a><a href="../#writing">§02 Agents</a><a href="../#science">§03 Papers</a><a href="../#essays">§04 Essays</a><a href="../#talks">§05 Talks</a><a class="mast-feature" href="https://zozo123.github.io/the-living-layer/">THE LIVING LAYER</a>
       <a href="https://yossieliaz.netlify.app/">Profile&nbsp;↗</a>
       <a class="mast-gh" href="https://github.com/zozo123">GitHub&nbsp;↗</a>
     </nav>
@@ -46,52 +39,21 @@
   <div class="article-meta-bar"><span><strong>Author:</strong> Yossi Eliaz</span> &nbsp;·&nbsp; <span><strong>Artifacts:</strong> <a href="https://github.com/zozo123/nyc-talk">nyc-talk</a> · <a href="https://github.com/zozo123/boltzmann-mapreduce">boltzmann-mapreduce</a> · <a href="https://github.com/zozo123/deltaos-gym">deltaos-gym</a> · <a href="https://github.com/zozo123/forgefs">forgefs</a></span></div>
   <article class="article-body">
     <p>In both single-agent runs and forkable multi-agent campaigns, failures happen when an untrusted workspace supplies the standards used to judge it. Four independent projects in this portfolio enforce the same architectural boundary from different angles:</p>
-
-<figure class="diagram-figure"><svg viewBox="0 0 820 220" role="img" aria-label="Four Sandbox Doors and Host Verification Boundary">
-  <rect width="820" height="220" fill="#191510"/>
-  <text x="26" y="28" fill="#e8b75a" font-family="IBM Plex Mono, monospace" font-size="11">TRUST BOUNDARY: UNTRUSTED WORKSPACE VS HOST CONTROLLER VERIFICATION</text>
-  <rect x="26" y="48" width="240" height="148" fill="#2b1b18" stroke="#c23a1e" stroke-width="1.5"/>
-  <text x="42" y="72" fill="#ff806f" font-family="IBM Plex Mono, monospace" font-size="11">WORKER / SANDBOX (/work)</text>
-  <text x="42" y="98" fill="#f6f1e6" font-family="IBM Plex Mono, monospace" font-size="11">1. Key    -&gt; task-scoped lease</text>
-  <text x="42" y="122" fill="#f6f1e6" font-family="IBM Plex Mono, monospace" font-size="11">2. Folder -&gt; ro shared mounts</text>
-  <text x="42" y="146" fill="#f6f1e6" font-family="IBM Plex Mono, monospace" font-size="11">3. Wire   -&gt; brokered upload</text>
-  <text x="42" y="170" fill="#ff806f" font-family="IBM Plex Mono, monospace" font-size="11">4. Verdict -&gt; CANNOT self-certify</text>
-
-  <line x1="266" y1="122" x2="318" y2="122" stroke="#e8b75a" stroke-width="2"/>
-  <rect x="318" y="48" width="250" height="148" fill="#211c15" stroke="#b8892c" stroke-width="1.5"/>
-  <text x="334" y="72" fill="#e8b75a" font-family="IBM Plex Mono, monospace" font-size="11">HOST CONTROLLER (OUTSIDE)</text>
-  <text x="334" y="98" fill="#f6f1e6" font-family="IBM Plex Mono, monospace" font-size="11">Ratchet: revert net regression</text>
-  <text x="334" y="122" fill="#f6f1e6" font-family="IBM Plex Mono, monospace" font-size="11">Delivery Guard: protected paths</text>
-  <text x="334" y="146" fill="#f6f1e6" font-family="IBM Plex Mono, monospace" font-size="11">Evidence MapReduce: overlap err</text>
-  <text x="334" y="170" fill="#7ef0c2" font-family="IBM Plex Mono, monospace" font-size="11">ForgeFS: exit 4 on stale read</text>
-
-  <line x1="568" y1="122" x2="616" y2="122" stroke="#7ef0c2" stroke-width="2"/>
-  <rect x="616" y="64" width="178" height="116" fill="#13221d" stroke="#7ef0c2" stroke-width="1.5"/>
-  <text x="632" y="92" fill="#7ef0c2" font-family="IBM Plex Mono, monospace" font-size="11">RECEIPT / GATE</text>
-  <text x="632" y="118" fill="#f6f1e6" font-family="Georgia, serif" font-size="15">Verified PR</text>
-  <text x="632" y="142" fill="#cfc7b6" font-family="IBM Plex Mono, monospace" font-size="10.5">Bound to exact SHA</text>
-  <text x="632" y="160" fill="#cfc7b6" font-family="IBM Plex Mono, monospace" font-size="10.5">+ human merge</text>
-</svg><figcaption class="diagram-caption">Fig. 3 — Separating untrusted workspace execution from host verification, stale-read refusal, and signed human merge authority.</figcaption></figure>
-
+<figure class="diagram-figure"><svg viewBox="0 0 820 220" role="img" aria-label="Four Sandbox Doors and Host Verification Boundary"><rect width="820" height="220" fill="#191510"/><text x="26" y="28" fill="#e8b75a" font-family="IBM Plex Mono, monospace" font-size="11">TRUST BOUNDARY: UNTRUSTED WORKSPACE VS HOST CONTROLLER VERIFICATION</text><rect x="26" y="48" width="240" height="148" fill="#2b1b18" stroke="#c23a1e" stroke-width="1.5"/><text x="40" y="72" fill="#ff806f" font-family="IBM Plex Mono, monospace" font-size="11">WORKER / SANDBOX (/work)</text><text x="40" y="98" fill="#f6f1e6" font-family="IBM Plex Mono, monospace" font-size="11">1. Key    -&gt; task-scoped lease</text><text x="40" y="122" fill="#f6f1e6" font-family="IBM Plex Mono, monospace" font-size="11">2. Folder -&gt; ro shared mounts</text><text x="40" y="146" fill="#f6f1e6" font-family="IBM Plex Mono, monospace" font-size="11">3. Wire   -&gt; brokered upload</text><text x="40" y="170" fill="#ff806f" font-family="IBM Plex Mono, monospace" font-size="11">4. Verdict -&gt; CANNOT self-certify</text><line x1="266" y1="122" x2="318" y2="122" stroke="#e8b75a" stroke-width="2"/><rect x="318" y="48" width="250" height="148" fill="#211c15" stroke="#b8892c" stroke-width="1.5"/><text x="332" y="72" fill="#e8b75a" font-family="IBM Plex Mono, monospace" font-size="11">HOST CONTROLLER (OUTSIDE)</text><text x="332" y="98" fill="#f6f1e6" font-family="IBM Plex Mono, monospace" font-size="11">Ratchet: revert net regression</text><text x="332" y="122" fill="#f6f1e6" font-family="IBM Plex Mono, monospace" font-size="11">Delivery Guard: protected paths</text><text x="332" y="146" fill="#f6f1e6" font-family="IBM Plex Mono, monospace" font-size="11">Evidence MapReduce: overlap err</text><text x="332" y="170" fill="#7ef0c2" font-family="IBM Plex Mono, monospace" font-size="11">ForgeFS: exit 4 on stale read</text><line x1="568" y1="122" x2="616" y2="122" stroke="#7ef0c2" stroke-width="2"/><rect x="616" y="64" width="178" height="116" fill="#13221d" stroke="#7ef0c2" stroke-width="1.5"/><text x="630" y="92" fill="#7ef0c2" font-family="IBM Plex Mono, monospace" font-size="11">RECEIPT / GATE</text><text x="630" y="118" fill="#f6f1e6" font-family="Georgia, serif" font-size="15">Verified PR</text><text x="630" y="142" fill="#cfc7b6" font-family="IBM Plex Mono, monospace" font-size="10.5">Bound to exact SHA</text><text x="630" y="160" fill="#cfc7b6" font-family="IBM Plex Mono, monospace" font-size="10.5">+ human merge</text></svg><figcaption class="diagram-caption">Fig. 3 — Separating untrusted workspace execution from host verification, stale-read refusal, and signed human merge authority.</figcaption></figure>
 <h2>1. The Four Doors (Zenity NYC paper)</h2>
 <p>In <a href="https://github.com/zozo123/nyc-talk/blob/main/paper/paper.pdf"><em>Your Agent Escaped Without Escaping the Sandbox</em></a>, even a worker trapped inside a networkless bubblewrap sandbox with a read-only checker flipped <code>FAIL</code> to <code>PASS</code> simply by editing <code>expected.json</code> inside its writable <code>/work</code> directory. Keeping truth in an external controller process (<code>CASES</code> outside <code>/work</code>) rejected the broken binary immediately.</p>
-
 <h2>2. Host-side harnesses inside SWFactory</h2>
 <ul>
   <li><strong>Dialect Card &amp; Requirement Trace:</strong> renders immutable commands and maps planned tests by JUnit ID against the reviewed commit.</li>
   <li><strong>Ratchet:</strong> keeps a repair only if it produces a net gain (losing 1 test requires gaining 3) and reverts regressions immediately on the host.</li>
   <li><strong>Delivery Guard &amp; Adherence Audit:</strong> verifies base-passing tests stay green and inspects raw <code>format-patch</code> bytes on the host to reject edits to protected paths.</li>
 </ul>
-
 <h2>3. Concurrent stale-read refusal &amp; formal kernel proof receipts</h2>
 <p><a href="https://github.com/zozo123/forgefs">ForgeFS</a> records every read dependency in a session and refuses check-in (exit code <code>4</code>) when a read input changed concurrently, while preserving losing writers as forks. <a href="https://zozo123.github.io/deltaos-gym/">DeltaOS Gym</a> grades Linux and eBPF tasks with CBMC model checking over all inputs plus the Linux 7.1.4 kernel verifier — rejecting 71/71 invalid candidates across 355 runs while accepting 85/85 valid implementations.</p>
-
 <h2>Interactive Evidence Pooling vs. Duplicated Forks</h2>
 <div class="observatory" data-observatory="evidence"></div>
   </article>
-  <nav class="series-nav" aria-label="Series navigation">
-    <a class="series-link" href="../factory-chronology/"><span class="series-dir">← Previous</span><span class="series-title">History &amp; Lineage: Airflow Sandboxes to Liquid SWFactory &amp; ForgeFS</span></a><a class="series-link" href="../#factories"><span class="series-dir">↑ Index</span><span class="series-title">Collected Works &amp; Observatory</span></a>
-  </nav>
+  <nav class="series-nav" aria-label="Series navigation"><a class="series-link" href="../factory-chronology/"><span class="series-dir">← Previous</span><span class="series-title">History &amp; Lineage: Airflow Sandboxes to Liquid SWFactory &amp; ForgeFS</span></a><a class="series-link" href="../#factories"><span class="series-dir">↑ Index</span><span class="series-title">Collected Works &amp; Observatory</span></a></nav>
 </main>
 <footer class="colophon">
   <div class="asterism mono" aria-hidden="true">✻&nbsp;&nbsp;✻&nbsp;&nbsp;✻</div>

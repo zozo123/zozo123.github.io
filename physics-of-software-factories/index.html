@@ -4,17 +4,13 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#f6f1e6">
+<meta name="color-scheme" content="light">
 <title>The Physics of Autonomous Engineering — Yossi Eliaz</title>
 <meta name="description" content="How Liquid Annealing and Phase-Aware Control turn defect counts, surface area, and verifier disagreement into measurable, strictly search-only feedback.">
 <meta name="author" content="Yossi Eliaz">
 <link rel="canonical" href="https://zozo123.github.io/physics-of-software-factories/">
-<meta property="og:type" content="article">
-<meta property="og:site_name" content="Yossi Eliaz">
-<meta property="og:title" content="The Physics of Autonomous Engineering">
-<meta property="og:description" content="How Liquid Annealing and Phase-Aware Control turn defect counts, surface area, and verifier disagreement into measurable, strictly search-only feedback.">
-<meta property="og:url" content="https://zozo123.github.io/physics-of-software-factories/">
-<meta property="og:image" content="https://zozo123.github.io/assets/og/physics-factory-card.png">
-<meta name="twitter:card" content="summary_large_image">
+<meta property="og:type" content="article"><meta property="og:site_name" content="Yossi Eliaz"><meta property="og:title" content="The Physics of Autonomous Engineering"><meta property="og:description" content="How Liquid Annealing and Phase-Aware Control turn defect counts, surface area, and verifier disagreement into measurable, strictly search-only feedback."><meta property="og:url" content="https://zozo123.github.io/physics-of-software-factories/">
+<meta property="og:image" content="https://zozo123.github.io/assets/og/physics-factory-card.png"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -29,10 +25,7 @@
   <div class="masthead-inner">
     <a class="mono mast-id" href="../">Y.&nbsp;Eliaz — Collected&nbsp;Works</a>
     <nav class="mast-nav mono" aria-label="Primary">
-      <a href="../#factories">§01 Factories</a>
-      <a href="../#writing">§02 Agents</a>
-      <a href="../#science">§03 Papers</a>
-      <a href="../#talks">§05 Talks</a>
+      <a href="../#work">Work</a><a href="../#factories">§01 Factories</a><a href="../#writing">§02 Agents</a><a href="../#science">§03 Papers</a><a href="../#essays">§04 Essays</a><a href="../#talks">§05 Talks</a><a class="mast-feature" href="https://zozo123.github.io/the-living-layer/">THE LIVING LAYER</a>
       <a href="https://yossieliaz.netlify.app/">Profile&nbsp;↗</a>
       <a class="mast-gh" href="https://github.com/zozo123">GitHub&nbsp;↗</a>
     </nav>
@@ -46,13 +39,10 @@
   <div class="article-meta-bar"><span><strong>Author:</strong> Yossi Eliaz</span> &nbsp;·&nbsp; <span><strong>Git author dates:</strong> 2026-09-16 (22f0109) &amp; 2026-09-20 (edb1fa0)</span> &nbsp;·&nbsp; <span><strong>Modules:</strong> <a href="https://github.com/zozo123/ariflow-swfactory/blob/main/src/swfactory/liquid_annealing.py">liquid_annealing.py</a> · <a href="https://github.com/zozo123/ariflow-swfactory/blob/main/src/swfactory/phase_control.py">phase_control.py</a></span></div>
   <article class="article-body">
     <p>Calling an AI workflow “liquid” or “annealed” is empty metaphor unless it produces falsifiable diagnostics. In <code>zozo123/ariflow-swfactory</code> (<a href="https://github.com/zozo123/ariflow-swfactory/commit/22f01091034b84e405c7fc31748966e044160558"><code>22f0109</code></a> and <a href="https://github.com/zozo123/ariflow-swfactory/commit/edb1fa0"><code>edb1fa0</code></a>), review convergence and swarm search posture emit dimensionless order parameters mirrored across Python (<code>swfactory.phase_control</code>) and Rust (<code>swf_domain::phase_control</code>).</p>
-
 <blockquote>Every phase assessment emits <code>{"authority": "search-only"}</code>. <em>Crystal</em> means “verify exact bytes now” — never permission to skip a human gate or self-merge.</blockquote>
-
 <h2>Interactive Liquid Annealing &amp; Phase Simulator</h2>
-<p>Adjust blockers, major defects, diff breadth, risky files, and test status below. This runs the exact formulas implemented in <code>src/swfactory/liquid_annealing.py</code>:</p>
+<p>Adjust blockers, major defects, diff breadth, risky files, lane completion, and test status below. This runs the exact formulas implemented in <code>src/swfactory/liquid_annealing.py</code>:</p>
 <div class="observatory" data-observatory="liquid"></div>
-
 <h2>1. The dimensionless annealing equations</h2>
 <pre><code>defect_energy    = 8*blockers + 3*majors + 0.75*minors + 0.10*nits + (8 if !tests_green)
 surface_penalty  = min(1, 0.65 * min(changed_files/20, 1) + 0.35 * min(risky_files/6, 1))
@@ -62,22 +52,18 @@ order_parameter  = max(0, 1 - T)
 driving_force    = max(0.05, min(1, (tests_green + lane_coverage + 1/(1 + defect_energy)) / 3))
 barrier          = (surface_penalty + 0.05)^3 / driving_force^2
 crossing_prob    = exp(-barrier / max(T, 0.05))</code></pre>
-
 <h2>2. Six phases &amp; hysteresis</h2>
 <div class="table-scroll"><table class="matrix-table"><thead><tr><th>Phase</th><th>Observable meaning</th><th>Control Mode</th><th>Failure if misread</th></tr></thead><tbody>
-<tr><td><code>gas</code></td><td>High candidate dispersion, weak coherence</td><td><code>diverge</code> / <code>measure</code></td><td>Converging too early and losing independent hypotheses</td></tr>
+<tr><td><code>gas</code></td><td>High candidate dispersion or incomplete specialist lanes</td><td><code>diverge</code> / <code>measure</code></td><td>Converging too early and losing independent hypotheses</td></tr>
 <tr><td><code>liquid</code></td><td>Mobile exploration with useful specialist structure</td><td><code>anneal</code></td><td>Over-constraining search before structure settles</td></tr>
 <tr><td><code>critical</code></td><td>Blockers, red tests, high disagreement or supercritical branching (<code>R &gt;= 1</code>)</td><td><code>measure</code></td><td>Spawning unmeasured workers instead of auditing verifiers</td></tr>
 <tr><td><code>glass</code></td><td>Same material-defect signature repeats; stalled mobility</td><td><code>perturb</code></td><td>Mistaking stasis for finished stability</td></tr>
 <tr><td><code>jammed</code></td><td>Budget/cleanup/queue debt dominates progress</td><td><code>drain</code></td><td>Pushing more work onto a saturated factory</td></tr>
 <tr><td><code>crystal</code></td><td>Tests green, all specialist lanes complete, zero blockers/majors</td><td><code>verify</code></td><td>Confusing clean heuristics with formal proof or merge permission</td></tr>
 </tbody></table></div>
-
 <p>To stop noisy snapshots from oscillating across transitions, <code>phase_control.py</code> encodes asymmetric hysteresis bands: transitions directly into <code>crystal</code> or <code>jammed</code> happen without artificial delay, while leaving <code>glass</code>, <code>jammed</code>, or <code>crystal</code> requires stronger order/debt reversal.</p>
   </article>
-  <nav class="series-nav" aria-label="Series navigation">
-    <a class="series-link" href="../liquid-software-factory/"><span class="series-dir">← Previous</span><span class="series-title">What Is a Liquid Software Factory?</span></a><a class="series-link" href="../#factories"><span class="series-dir">↑ Index</span><span class="series-title">Collected Works &amp; Observatory</span></a><a class="series-link" href="../linear-to-dynamic-graphs/"><span class="series-dir">Next →</span><span class="series-title">From Linear Pipelines to Dynamic Graphs &amp; Forkable Compute</span></a>
-  </nav>
+  <nav class="series-nav" aria-label="Series navigation"><a class="series-link" href="../liquid-software-factory/"><span class="series-dir">← Previous</span><span class="series-title">What Is a Liquid Software Factory?</span></a><a class="series-link" href="../#factories"><span class="series-dir">↑ Index</span><span class="series-title">Collected Works &amp; Observatory</span></a><a class="series-link" href="../linear-to-dynamic-graphs/"><span class="series-dir">Next →</span><span class="series-title">From Linear Pipelines to Dynamic Graphs &amp; Forkable Compute</span></a></nav>
 </main>
 <footer class="colophon">
   <div class="asterism mono" aria-hidden="true">✻&nbsp;&nbsp;✻&nbsp;&nbsp;✻</div>

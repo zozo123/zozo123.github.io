@@ -4,17 +4,13 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#f6f1e6">
+<meta name="color-scheme" content="light">
 <title>What Is a Liquid Software Factory? — Yossi Eliaz</title>
 <meta name="description" content="Durable intent, disposable execution, singular authority, and deterministic convergence: why twenty parallel workers must never become twenty control planes.">
 <meta name="author" content="Yossi Eliaz">
 <link rel="canonical" href="https://zozo123.github.io/liquid-software-factory/">
-<meta property="og:type" content="article">
-<meta property="og:site_name" content="Yossi Eliaz">
-<meta property="og:title" content="What Is a Liquid Software Factory?">
-<meta property="og:description" content="Durable intent, disposable execution, singular authority, and deterministic convergence: why twenty parallel workers must never become twenty control planes.">
-<meta property="og:url" content="https://zozo123.github.io/liquid-software-factory/">
-<meta property="og:image" content="https://zozo123.github.io/assets/og/liquid-factory-card.png">
-<meta name="twitter:card" content="summary_large_image">
+<meta property="og:type" content="article"><meta property="og:site_name" content="Yossi Eliaz"><meta property="og:title" content="What Is a Liquid Software Factory?"><meta property="og:description" content="Durable intent, disposable execution, singular authority, and deterministic convergence: why twenty parallel workers must never become twenty control planes."><meta property="og:url" content="https://zozo123.github.io/liquid-software-factory/">
+<meta property="og:image" content="https://zozo123.github.io/assets/og/liquid-factory-card.png"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -29,10 +25,7 @@
   <div class="masthead-inner">
     <a class="mono mast-id" href="../">Y.&nbsp;Eliaz — Collected&nbsp;Works</a>
     <nav class="mast-nav mono" aria-label="Primary">
-      <a href="../#factories">§01 Factories</a>
-      <a href="../#writing">§02 Agents</a>
-      <a href="../#science">§03 Papers</a>
-      <a href="../#talks">§05 Talks</a>
+      <a href="../#work">Work</a><a href="../#factories">§01 Factories</a><a href="../#writing">§02 Agents</a><a href="../#science">§03 Papers</a><a href="../#essays">§04 Essays</a><a href="../#talks">§05 Talks</a><a class="mast-feature" href="https://zozo123.github.io/the-living-layer/">THE LIVING LAYER</a>
       <a href="https://yossieliaz.netlify.app/">Profile&nbsp;↗</a>
       <a class="mast-gh" href="https://github.com/zozo123">GitHub&nbsp;↗</a>
     </nav>
@@ -46,52 +39,16 @@
   <div class="article-meta-bar"><span><strong>Author:</strong> Yossi Eliaz</span> &nbsp;·&nbsp; <span><strong>Git author date:</strong> 2026-09-07 (commit 9904a93) &amp; 2026-09-06 (cells 05f35f0)</span> &nbsp;·&nbsp; <span><strong>Primary source:</strong> <a href="https://github.com/zozo123/ariflow-swfactory/blob/main/docs/liquid-methodology.md">docs/liquid-methodology.md</a></span></div>
   <article class="article-body">
     <p><strong>Create entropy where exploration benefits from it; destroy entropy before promotion.</strong> That single rule summarizes the Liquid Software Factory methodology codified in <a href="https://github.com/zozo123/ariflow-swfactory/commit/9904a93e9821c99b5fe119879b628734dcaeb64f">commit <code>9904a93</code></a> inside <a href="https://github.com/zozo123/ariflow-swfactory"><code>zozo123/ariflow-swfactory</code></a> (Git author date: September 7, 2026; documented here as public repository history rather than an external priority claim).</p>
-
 <blockquote>Parallelism is cheap. Authority is singular. Twenty workers may explore candidate fixes; they do not get twenty schedulers, twenty Cell epochs, or twenty competing rights to publish to <code>main</code>.</blockquote>
-
-<figure class="diagram-figure"><svg viewBox="0 0 820 260" role="img" aria-label="Liquid Software Factory Entropy Funnel Diagram">
-  <rect width="820" height="260" fill="#191510"/>
-  <rect x="24" y="28" width="155" height="90" fill="#241f18" stroke="#e8b75a" stroke-width="1.5"/>
-  <text x="38" y="54" fill="#e8b75a" font-family="IBM Plex Mono, monospace" font-size="11">DURABLE INTENT</text>
-  <text x="38" y="78" fill="#f6f1e6" font-family="Georgia, serif" font-size="16">Factory Cell</text>
-  <text x="38" y="100" fill="#cfc7b6" font-family="IBM Plex Mono, monospace" font-size="10.5">(cell_id, epoch N)</text>
-
-  <line x1="179" y1="73" x2="225" y2="73" stroke="#b8892c" stroke-width="2"/>
-  <rect x="225" y="18" width="210" height="222" fill="#211c15" stroke="#c23a1e" stroke-dasharray="5 4" stroke-width="1.5"/>
-  <text x="240" y="42" fill="#ff806f" font-family="IBM Plex Mono, monospace" font-size="11">SEARCH ENTROPY (TEMP)</text>
-  <rect x="242" y="56" width="176" height="38" fill="#2d261e" stroke="#6f6657"/>
-  <text x="254" y="79" fill="#f6f1e6" font-family="IBM Plex Mono, monospace" font-size="11">Sandbox A · isolated</text>
-  <rect x="242" y="106" width="176" height="38" fill="#2d261e" stroke="#6f6657"/>
-  <text x="254" y="129" fill="#f6f1e6" font-family="IBM Plex Mono, monospace" font-size="11">Sandbox B · fork_wave</text>
-  <rect x="242" y="156" width="176" height="38" fill="#2d261e" stroke="#6f6657"/>
-  <text x="254" y="179" fill="#f6f1e6" font-family="IBM Plex Mono, monospace" font-size="11">Review Lanes · anneal</text>
-  <text x="242" y="220" fill="#cfc7b6" font-family="IBM Plex Mono, monospace" font-size="10">No direct merge authority</text>
-
-  <line x1="435" y1="125" x2="480" y2="125" stroke="#e8b75a" stroke-width="2"/>
-  <rect x="480" y="55" width="155" height="140" fill="#241f18" stroke="#7ef0c2" stroke-width="1.5"/>
-  <text x="494" y="80" fill="#7ef0c2" font-family="IBM Plex Mono, monospace" font-size="11">FENCE &amp; VERIFY</text>
-  <text x="494" y="106" fill="#f6f1e6" font-family="IBM Plex Mono, monospace" font-size="11">1. Check epoch == N</text>
-  <text x="494" y="128" fill="#f6f1e6" font-family="IBM Plex Mono, monospace" font-size="11">2. Delivery Guard</text>
-  <text x="494" y="150" fill="#f6f1e6" font-family="IBM Plex Mono, monospace" font-size="11">3. Ratchet &amp; JUnit</text>
-  <text x="494" y="172" fill="#f6f1e6" font-family="IBM Plex Mono, monospace" font-size="11">4. Evidence IDs</text>
-
-  <line x1="635" y1="125" x2="672" y2="125" stroke="#7ef0c2" stroke-width="2"/>
-  <rect x="672" y="75" width="124" height="100" fill="#13221d" stroke="#7ef0c2" stroke-width="1.5"/>
-  <text x="686" y="102" fill="#7ef0c2" font-family="IBM Plex Mono, monospace" font-size="11">AUTHORITY</text>
-  <text x="686" y="126" fill="#f6f1e6" font-family="Georgia, serif" font-size="15">Human / PR</text>
-  <text x="686" y="150" fill="#cfc7b6" font-family="IBM Plex Mono, monospace" font-size="10.5">Singular merge</text>
-</svg><figcaption class="diagram-caption">Fig. 1 — Separating broad exploratory entropy inside disposable sandboxes from singular epoch-fenced verification and human promotion.</figcaption></figure>
-
+<figure class="diagram-figure"><svg viewBox="0 0 820 260" role="img" aria-label="Liquid Software Factory Entropy Funnel Diagram"><rect width="820" height="260" fill="#191510"/><rect x="24" y="28" width="155" height="90" fill="#241f18" stroke="#e8b75a" stroke-width="1.5"/><text x="38" y="54" fill="#e8b75a" font-family="IBM Plex Mono, monospace" font-size="11">DURABLE INTENT</text><text x="38" y="78" fill="#f6f1e6" font-family="Georgia, serif" font-size="16">Factory Cell</text><text x="38" y="100" fill="#cfc7b6" font-family="IBM Plex Mono, monospace" font-size="10.5">(cell_id, epoch N)</text><line x1="179" y1="73" x2="225" y2="73" stroke="#b8892c" stroke-width="2"/><rect x="225" y="18" width="210" height="222" fill="#211c15" stroke="#c23a1e" stroke-width="1.5" stroke-dasharray="5 4"/><text x="239" y="42" fill="#ff806f" font-family="IBM Plex Mono, monospace" font-size="11">SEARCH ENTROPY (TEMP)</text><text x="239" y="220" fill="#cfc7b6" font-family="IBM Plex Mono, monospace" font-size="10">No direct merge authority</text><rect x="242" y="56" width="176" height="38" fill="#2d261e" stroke="#6f6657" stroke-width="1.5"/><text x="256" y="79" fill="#f6f1e6" font-family="IBM Plex Mono, monospace" font-size="11">Sandbox A · isolated</text><rect x="242" y="106" width="176" height="38" fill="#2d261e" stroke="#6f6657" stroke-width="1.5"/><text x="256" y="129" fill="#f6f1e6" font-family="IBM Plex Mono, monospace" font-size="11">Sandbox B · fork_wave</text><rect x="242" y="156" width="176" height="38" fill="#2d261e" stroke="#6f6657" stroke-width="1.5"/><text x="256" y="179" fill="#f6f1e6" font-family="IBM Plex Mono, monospace" font-size="11">Review Lanes · anneal</text><line x1="435" y1="125" x2="480" y2="125" stroke="#e8b75a" stroke-width="2"/><rect x="480" y="55" width="155" height="140" fill="#241f18" stroke="#7ef0c2" stroke-width="1.5"/><text x="494" y="80" fill="#7ef0c2" font-family="IBM Plex Mono, monospace" font-size="11">FENCE &amp; VERIFY</text><text x="494" y="106" fill="#f6f1e6" font-family="IBM Plex Mono, monospace" font-size="11">1. Check epoch == N</text><text x="494" y="128" fill="#f6f1e6" font-family="IBM Plex Mono, monospace" font-size="11">2. Delivery Guard</text><text x="494" y="150" fill="#f6f1e6" font-family="IBM Plex Mono, monospace" font-size="11">3. Ratchet &amp; JUnit</text><text x="494" y="172" fill="#f6f1e6" font-family="IBM Plex Mono, monospace" font-size="11">4. Evidence IDs</text><line x1="635" y1="125" x2="672" y2="125" stroke="#7ef0c2" stroke-width="2"/><rect x="672" y="75" width="124" height="100" fill="#13221d" stroke="#7ef0c2" stroke-width="1.5"/><text x="686" y="102" fill="#7ef0c2" font-family="IBM Plex Mono, monospace" font-size="11">AUTHORITY</text><text x="686" y="126" fill="#f6f1e6" font-family="Georgia, serif" font-size="15">Human / PR</text><text x="686" y="150" fill="#cfc7b6" font-family="IBM Plex Mono, monospace" font-size="10.5">Singular merge</text></svg><figcaption class="diagram-caption">Fig. 1 — Separating broad exploratory entropy inside disposable sandboxes from singular epoch-fenced verification and human promotion.</figcaption></figure>
 <h2>1. Disposable execution vs. durable control plane</h2>
 <p>Traditional CI assumes a runner mirrors a branch. Autonomous software engineering breaks that assumption: coding agents crash mid-edit, retry across providers, or diverge across parallel speculative attempts. Liquid development separates what is allowed to vanish from what must stay immutable:</p>
-
 <div class="table-scroll"><table class="matrix-table"><thead><tr><th>Disposable / revisable motion</th><th>Durable control-plane record</th></tr></thead><tbody>
 <tr><td>Worker processes and model sessions</td><td>Work order and stable <strong>Factory Cell</strong> identity (<code>issue x target</code>)</td></tr>
 <tr><td>Sandboxes, VMs, containers, leases</td><td>Monotonic <code>epoch</code>, owner, policy, and accepted-input digests</td></tr>
 <tr><td>Candidate branches and speculative diffs</td><td>Approved <code>intent.md</code> and <code>plan.json</code> revisions</td></tr>
 <tr><td>An individual sandbox execution attempt</td><td>Airflow lifecycle state, operation journal, and delivery receipts</td></tr>
 </tbody></table></div>
-
 <h2>2. Epoch fencing and recovering by observation</h2>
 <p>Every external side effect carries a three-part identity conceptualizing ownership, generation, and action: <code>(cell_id, epoch, operation_key)</code>. Fencing, idempotency, and observation solve three distinct failure modes:</p>
 <ul>
@@ -99,13 +56,10 @@
   <li><strong>Idempotency</strong> ensures repeated attempts within the same authorized epoch converge without duplicating side effects.</li>
   <li><strong>Observation</strong> reconciles ambiguous crashes by inspecting external SCM state first and recording <code>committed</code>, <code>definitely_absent</code>, <code>divergent</code>, or unresolved <code>in_doubt</code> repair debt surfaced in <code>swf attention</code>.</li>
 </ul>
-
 <h2>Interactive Architecture &amp; Lineage Explorer</h2>
 <div class="observatory" data-observatory="arch"></div>
   </article>
-  <nav class="series-nav" aria-label="Series navigation">
-    <a class="series-link" href="../#factories"><span class="series-dir">↑ Index</span><span class="series-title">Collected Works &amp; Observatory</span></a><a class="series-link" href="../physics-of-software-factories/"><span class="series-dir">Next →</span><span class="series-title">The Physics of Autonomous Engineering</span></a>
-  </nav>
+  <nav class="series-nav" aria-label="Series navigation"><a class="series-link" href="../#factories"><span class="series-dir">↑ Index</span><span class="series-title">Collected Works &amp; Observatory</span></a><a class="series-link" href="../physics-of-software-factories/"><span class="series-dir">Next →</span><span class="series-title">The Physics of Autonomous Engineering</span></a></nav>
 </main>
 <footer class="colophon">
   <div class="asterism mono" aria-hidden="true">✻&nbsp;&nbsp;✻&nbsp;&nbsp;✻</div>

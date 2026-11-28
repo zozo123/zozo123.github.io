@@ -4,17 +4,13 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#f6f1e6">
+<meta name="color-scheme" content="light">
 <title>Factory Glossary: Cells, Sandboxes &amp; Leases — Yossi Eliaz</title>
 <meta name="description" content="Why a Factory Cell is not a container, a Lease is not current epoch authority, and generating a candidate never confers merge permission.">
 <meta name="author" content="Yossi Eliaz">
 <link rel="canonical" href="https://zozo123.github.io/software-factory-glossary/">
-<meta property="og:type" content="article">
-<meta property="og:site_name" content="Yossi Eliaz">
-<meta property="og:title" content="Software Factory Glossary: Cells vs. Sandboxes vs. Machines">
-<meta property="og:description" content="Why a Factory Cell is not a container, a Lease is not current epoch authority, and generating a candidate never confers merge permission.">
-<meta property="og:url" content="https://zozo123.github.io/software-factory-glossary/">
-<meta property="og:image" content="https://zozo123.github.io/assets/og/glossary-card.png">
-<meta name="twitter:card" content="summary_large_image">
+<meta property="og:type" content="article"><meta property="og:site_name" content="Yossi Eliaz"><meta property="og:title" content="Software Factory Glossary: Cells vs. Sandboxes vs. Machines"><meta property="og:description" content="Why a Factory Cell is not a container, a Lease is not current epoch authority, and generating a candidate never confers merge permission."><meta property="og:url" content="https://zozo123.github.io/software-factory-glossary/">
+<meta property="og:image" content="https://zozo123.github.io/assets/og/glossary-card.png"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -29,10 +25,7 @@
   <div class="masthead-inner">
     <a class="mono mast-id" href="../">Y.&nbsp;Eliaz — Collected&nbsp;Works</a>
     <nav class="mast-nav mono" aria-label="Primary">
-      <a href="../#factories">§01 Factories</a>
-      <a href="../#writing">§02 Agents</a>
-      <a href="../#science">§03 Papers</a>
-      <a href="../#talks">§05 Talks</a>
+      <a href="../#work">Work</a><a href="../#factories">§01 Factories</a><a href="../#writing">§02 Agents</a><a href="../#science">§03 Papers</a><a href="../#essays">§04 Essays</a><a href="../#talks">§05 Talks</a><a class="mast-feature" href="https://zozo123.github.io/the-living-layer/">THE LIVING LAYER</a>
       <a href="https://yossieliaz.netlify.app/">Profile&nbsp;↗</a>
       <a class="mast-gh" href="https://github.com/zozo123">GitHub&nbsp;↗</a>
     </nav>
@@ -46,7 +39,6 @@
   <div class="article-meta-bar"><span><strong>Author:</strong> Yossi Eliaz</span> &nbsp;·&nbsp; <span><strong>Sources:</strong> <a href="https://github.com/zozo123/ariflow-swfactory/blob/main/docs/system-map.md">system-map.md</a> · <a href="https://github.com/zozo123/ariflow-swfactory/blob/main/docs/liquid-methodology.md">liquid-methodology.md</a> · <a href="https://github.com/zozo123/forgefs">ForgeFS</a></span></div>
   <article class="article-body">
     <p>Most confusion in agentic infrastructure comes from collapsing four separate abstractions — <em>work identity</em>, <em>execution isolation</em>, <em>workspace versioning</em>, and <em>mutation authority</em> — onto one box called “the sandbox.”</p>
-
 <h2>1. Primitive comparison matrix</h2>
 <div class="table-scroll"><table class="matrix-table"><thead><tr><th>Primitive</th><th>Identity unit</th><th>Survives crash?</th><th>Owns merge / external write?</th><th>Example open artifact</th></tr></thead><tbody>
 <tr><td><strong>Factory Cell</strong></td><td><code>issue x target</code> repo</td><td>Yes (control-plane DB)</td><td>Tracks monotonic <code>epoch</code> &amp; repair debt</td><td><code>swfactory/cells.py</code></td></tr>
@@ -55,7 +47,6 @@
 <tr><td><strong>Worktree / Branch</strong></td><td>Git checkout + mutable ref</td><td>Local disk</td><td>Mutable unless protected on host</td><td>Git / <code>candidate_worktree.py</code></td></tr>
 <tr><td><strong>Worker / Lease</strong></td><td>Time-bounded token &amp; agent call</td><td>Expires or revoked</td><td>Subject to host epoch fence</td><td><code>swfactory/credential_lease.py</code></td></tr>
 </tbody></table></div>
-
 <h2>2. Authoritative terminology</h2>
 <div class="table-scroll"><table class="matrix-table"><thead><tr><th>Term</th><th>Exact definition</th><th>Common conflation avoided</th></tr></thead><tbody>
 <tr><td><strong>Search vs. Authority</strong></td><td>Search proposes reversible candidates; authority binds durable state or external effects through policy and epoch gates.</td><td>Letting an LLM reviewer score double as deploy permission.</td></tr>
@@ -67,9 +58,7 @@
 <tr><td><strong>Evidence-Aware MapReduce</strong></td><td>Associative Gaussian/Wald precision pooling rejecting overlapping <code>evidence_ids</code> and preserving lineage.</td><td>Treating repeated shared failures across forks as unanimous consensus.</td></tr>
 </tbody></table></div>
   </article>
-  <nav class="series-nav" aria-label="Series navigation">
-    <a class="series-link" href="../linear-to-dynamic-graphs/"><span class="series-dir">← Previous</span><span class="series-title">From Linear Pipelines to Dynamic Graphs &amp; Forkable Compute</span></a><a class="series-link" href="../#factories"><span class="series-dir">↑ Index</span><span class="series-title">Collected Works &amp; Observatory</span></a><a class="series-link" href="../factory-chronology/"><span class="series-dir">Next →</span><span class="series-title">History &amp; Lineage: Airflow Sandboxes to Liquid SWFactory &amp; ForgeFS</span></a>
-  </nav>
+  <nav class="series-nav" aria-label="Series navigation"><a class="series-link" href="../linear-to-dynamic-graphs/"><span class="series-dir">← Previous</span><span class="series-title">From Linear Pipelines to Dynamic Graphs &amp; Forkable Compute</span></a><a class="series-link" href="../#factories"><span class="series-dir">↑ Index</span><span class="series-title">Collected Works &amp; Observatory</span></a><a class="series-link" href="../factory-chronology/"><span class="series-dir">Next →</span><span class="series-title">History &amp; Lineage: Airflow Sandboxes to Liquid SWFactory &amp; ForgeFS</span></a></nav>
 </main>
 <footer class="colophon">
   <div class="asterism mono" aria-hidden="true">✻&nbsp;&nbsp;✻&nbsp;&nbsp;✻</div>

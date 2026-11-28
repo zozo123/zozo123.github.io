@@ -30,16 +30,32 @@ jobs:
           node-version: "24"
           package-manager-cache: false
 
-      - name: Check the homepage matches data/works.json
+      - name: Check generated pages and feeds match sources
         run: |
-          python3 tools/build_index.py
-          git diff --exit-code -- index.html 404.html sitemap.xml llms.txt robots.txt
+          PYTHONDONTWRITEBYTECODE=1 python3 tools/build_index.py
+          git diff --exit-code -- index.html 404.html sitemap.xml llms.txt feed.xml robots.txt \
+            liquid-software-factory/index.html physics-of-software-factories/index.html \
+            linear-to-dynamic-graphs/index.html software-factory-glossary/index.html \
+            factory-chronology/index.html evidence-and-authority/index.html
 
-      - name: Validate homepage and 404 HTML
-        run: npx --yes html-validate@11.6.0 index.html 404.html
+      - name: Run formal property & parity test suite
+        run: PYTHONDONTWRITEBYTECODE=1 python3 tools/test_properties.py
+
+      - name: Validate HTML across all generated pages
+        run: |
+          npx --yes html-validate@11.6.0 \
+            index.html 404.html \
+            liquid-software-factory/index.html \
+            physics-of-software-factories/index.html \
+            linear-to-dynamic-graphs/index.html \
+            software-factory-glossary/index.html \
+            factory-chronology/index.html \
+            evidence-and-authority/index.html
 
       - name: Validate browser JavaScript
-        run: node --check js/main.js
+        run: |
+          node --check js/main.js
+          node --check js/observatory.js
 
       - name: Validate installer shell
         run: shellcheck --shell=sh --severity=style cycles wasted w
