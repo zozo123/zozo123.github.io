@@ -17,7 +17,8 @@ ROOT = Path(__file__).resolve().parents[1]
 SITE = "https://zozo123.github.io/"
 HOME = "https://yossieliaz.netlify.app/"
 NAME = "Yossi Eliaz"
-TITLE = "Engineering & Growth · Incredibuild / islo.dev"
+JOB_TITLE = "Principal Engineer, AI Systems"
+TITLE = f"{JOB_TITLE} · Incredibuild"
 PROFILES = [
     ("GitHub", "https://github.com/zozo123", ""),
     ("LinkedIn", "https://www.linkedin.com/in/yossi-eliaz/", ""),
@@ -131,7 +132,7 @@ def json_ld(data: dict) -> str:
         "@type": "Person",
         "@id": f"{HOME}#person",
         "name": NAME,
-        "jobTitle": TITLE,
+        "jobTitle": JOB_TITLE,
         "url": HOME,
         "sameAs": SAME_AS + [SITE],
         "alumniOf": {"@type": "CollegeOrUniversity", "name": "University of Houston"},
@@ -249,7 +250,7 @@ def render(data: dict) -> str:
       <p class="hero-abstract">
         <span class="mono abstract-label">Abstract</span>
         <strong>{h(TITLE)}</strong><br>AI, Genomics, Physics.
-        At Incredibuild / islo.dev, I work on engineering and growth for AI infrastructure.
+        At Incredibuild / islo.dev, I build AI execution infrastructure and lead GTM strategy and technical partnerships.
         My background spans Linux kernels, computational genomics, and machine learning for autonomous driving.
         <span class="thin">I have a PhD in physics and teach software engineering at HIT.</span>
       </p>
@@ -432,7 +433,7 @@ def llms(data: dict) -> str:
     lines = [
         f"# {NAME}: Writing & experiments",
         "",
-        f"> {NAME}: {TITLE.replace(' · ', ', ')}. Current work: AI execution infrastructure (agent sandboxes, CI runners, caching, build acceleration) as Principal Engineer, AI Systems at Incredibuild / islo.dev. Earlier work: computational genomics (3D genome, Hi-C, ENCODE pipelines, CRISPR), autonomous-driving perception at Mobileye, and physics (PhD, University of Houston). Senior Lecturer at HIT.",
+        f"> {NAME} — {TITLE}. Current work: AI execution infrastructure (agent sandboxes, CI runners, caching, build acceleration), GTM strategy, and technical partnerships at Incredibuild / islo.dev. Earlier work: computational genomics (3D genome, Hi-C, ENCODE pipelines, CRISPR), autonomous-driving perception at Mobileye, and physics (PhD, University of Houston). Senior Lecturer at HIT.",
         "",
         f"This site collects Yossi Eliaz's writing, field guides, and live experiments. Professional profile, CV, and publications: {HOME} (research index: {HOME}research/).",
         "",
