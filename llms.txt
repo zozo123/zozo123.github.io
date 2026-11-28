@@ -14,6 +14,15 @@ This site collects Yossi Eliaz's writing, field guides, and live experiments. Pr
 
 - [Databases in the Age of AI](https://zozo123.github.io/databases-in-the-ai-era/): What fifty years of database systems must become when the dominant reader of data is no longer human.
 
+## Software Factories
+
+- [What Is a Liquid Software Factory?](https://zozo123.github.io/liquid-software-factory/): Expand search entropy inside disposable sandboxes; project onto singular epoch-fenced authority before promotion. Primary codification from September 7, 2026. [Commit 9904a93](https://github.com/zozo123/ariflow-swfactory/commit/9904a93e9821c99b5fe119879b628734dcaeb64f) [Source doc](https://github.com/zozo123/ariflow-swfactory/blob/main/docs/liquid-methodology.md)
+- [The Physics of Autonomous Engineering](https://zozo123.github.io/physics-of-software-factories/): Six factory phases (gas, liquid, critical, glass, jammed, crystal), seven search-only control modes, hysteresis, and exact defect-energy equations. [liquid_annealing.py](https://github.com/zozo123/ariflow-swfactory/blob/main/src/swfactory/liquid_annealing.py) [phase_control.py](https://github.com/zozo123/ariflow-swfactory/blob/main/src/swfactory/phase_control.py)
+- [From Linear Pipelines to Dynamic Graphs & Forkable Compute](https://zozo123.github.io/linear-to-dynamic-graphs/): Fixed Airflow scheduling hosting data-only Plan.work DAGs (max 64 nodes), opt-in fork waves, and Cambridge speculative admission gates. [lifecycle.md](https://github.com/zozo123/ariflow-swfactory/blob/main/docs/lifecycle.md) [fork_wave (Oct 16)](https://github.com/zozo123/ariflow-swfactory/commit/c4ee502c3845bfb0ea1234d6c32cce7e7f71b3bc)
+- [Software Factory Glossary: Cells vs. Sandboxes vs. Machines](https://zozo123.github.io/software-factory-glossary/): Separating Factory Cells, ephemeral sandboxes, content-addressed ForgeFS workspaces, leases, epochs, Ratchet, Delivery Guard, and Evidence Frontiers. [system-map.md](https://github.com/zozo123/ariflow-swfactory/blob/main/docs/system-map.md)
+- [History & Lineage: Airflow Sandboxes to Liquid SWFactory & ForgeFS](https://zozo123.github.io/factory-chronology/): Verified Git author dates and public release milestones from Apache Airflow #68847 through SWFactory, Cambridge SRG, NYC Four Doors, ForgeFS, and DeltaOS Gym. [SWFactory repo](https://github.com/zozo123/ariflow-swfactory) [ForgeFS repo](https://github.com/zozo123/forgefs)
+- [Evidence, Verification & Publication Boundaries](https://zozo123.github.io/evidence-and-authority/): Why patch generation, host verification (Ratchet, Delivery Guard, DeltaOS CBMC), Evidence-Aware MapReduce, and merge authority must occupy separate trust zones. [NYC Four Doors paper](https://github.com/zozo123/nyc-talk/blob/main/paper/paper.pdf) [DeltaOS Gym](https://zozo123.github.io/deltaos-gym/)
+
 ## AI Agents & Sandboxes
 
 - [The Sandbox Shift](https://zozo123.github.io/sandboxes-why-how-when/): When isolated execution helps agent systems, and how to choose an approach, with an interactive decider.

@@ -42,15 +42,32 @@
   },
   "sections": [
     {
-      "id": "writing",
+      "id": "factories",
       "no": "§ 01",
+      "toc": "Software Factories",
+      "title_html": "Software Factories <em>&amp;</em> Forkable Compute",
+      "sub": "From coding agents to Liquid Software Factories: durable intent, disposable sandboxes, phase-aware annealing control, and separated publication authority.",
+      "grid2": true,
+      "linked": true,
+      "items": [
+        {"slug": "liquid-software-factory", "badge": "methodology · Sep 7, 2026", "cta": "Read methodology →", "image": "assets/og/liquid-factory-card.png", "more": [{"label": "Commit 9904a93 →", "url": "https://github.com/zozo123/ariflow-swfactory/commit/9904a93e9821c99b5fe119879b628734dcaeb64f"}, {"label": "Source doc →", "url": "https://github.com/zozo123/ariflow-swfactory/blob/main/docs/liquid-methodology.md"}], "title": "What Is a Liquid Software Factory?", "tldr": "Expand search entropy inside disposable sandboxes; project onto singular epoch-fenced authority before promotion. Primary codification from September 7, 2026."},
+        {"slug": "physics-of-software-factories", "badge": "interactive · physics", "cta": "Open phase simulator →", "image": "assets/og/physics-factory-card.png", "more": [{"label": "liquid_annealing.py →", "url": "https://github.com/zozo123/ariflow-swfactory/blob/main/src/swfactory/liquid_annealing.py"}, {"label": "phase_control.py →", "url": "https://github.com/zozo123/ariflow-swfactory/blob/main/src/swfactory/phase_control.py"}], "title": "The Physics of Autonomous Engineering", "tldr": "Six factory phases (gas, liquid, critical, glass, jammed, crystal), seven search-only control modes, hysteresis, and exact defect-energy equations."},
+        {"slug": "linear-to-dynamic-graphs", "badge": "architecture · graphs", "cta": "Read & explore →", "image": "assets/og/dynamic-graphs-card.png", "more": [{"label": "lifecycle.md →", "url": "https://github.com/zozo123/ariflow-swfactory/blob/main/docs/lifecycle.md"}, {"label": "fork_wave (Oct 16) →", "url": "https://github.com/zozo123/ariflow-swfactory/commit/c4ee502c3845bfb0ea1234d6c32cce7e7f71b3bc"}], "title": "From Linear Pipelines to Dynamic Graphs & Forkable Compute", "tldr": "Fixed Airflow scheduling hosting data-only Plan.work DAGs (max 64 nodes), opt-in fork waves, and Cambridge speculative admission gates."},
+        {"slug": "software-factory-glossary", "badge": "glossary · taxonomy", "cta": "Inspect primitive matrix →", "image": "assets/og/glossary-card.png", "more": [{"label": "system-map.md →", "url": "https://github.com/zozo123/ariflow-swfactory/blob/main/docs/system-map.md"}], "title": "Software Factory Glossary: Cells vs. Sandboxes vs. Machines", "tldr": "Separating Factory Cells, ephemeral sandboxes, content-addressed ForgeFS workspaces, leases, epochs, Ratchet, Delivery Guard, and Evidence Frontiers."},
+        {"slug": "factory-chronology", "badge": "lineage · interactive", "cta": "Explore timeline →", "image": "assets/og/chronology-card.png", "more": [{"label": "SWFactory repo →", "url": "https://github.com/zozo123/ariflow-swfactory"}, {"label": "ForgeFS repo →", "url": "https://github.com/zozo123/forgefs"}], "title": "History & Lineage: Airflow Sandboxes to Liquid SWFactory & ForgeFS", "tldr": "Verified Git author dates and public release milestones from Apache Airflow #68847 through SWFactory, Cambridge SRG, NYC Four Doors, ForgeFS, and DeltaOS Gym."},
+        {"slug": "evidence-and-authority", "badge": "trust boundaries", "cta": "Inspect verification flow →", "image": "assets/og/evidence-authority-card.png", "more": [{"label": "NYC Four Doors paper →", "url": "https://github.com/zozo123/nyc-talk/blob/main/paper/paper.pdf"}, {"label": "DeltaOS Gym →", "url": "https://zozo123.github.io/deltaos-gym/"}], "title": "Evidence, Verification & Publication Boundaries", "tldr": "Why patch generation, host verification (Ratchet, Delivery Guard, DeltaOS CBMC), Evidence-Aware MapReduce, and merge authority must occupy separate trust zones."}
+      ]
+    },
+    {
+      "id": "writing",
+      "no": "§ 02",
       "toc": "AI Agents & Sandboxes",
       "title_html": "AI Agents <em>&amp;</em> Sandboxes",
       "sub": "Field guides, demos, and measurements on agent execution. Every figure is a live page.",
       "plate": true,
       "items": [
         {"slug": "sandboxes-why-how-when", "title": "The Sandbox Shift", "tldr": "When isolated execution helps agent systems, and how to choose an approach, with an interactive decider."},
-        {"slug": "gha-cache-field-guide", "badge": "POC timings", "cta": "Read field guide →", "title": "CI Caching Is Not One Cache", "tldr": "A June 2026 POC: when native caches, BuildKit, or Incredibuild Build Cache help GitHub Actions on fresh, warm, or touched runners, with POC timings (not a controlled benchmark)."},
+        {"slug": "gha-cache-field-guide", "badge": "POC timings", "cta": "Read field guide →", "image": "https://zozo123.github.io/gha-cache-field-guide/og.png", "title": "CI Caching Is Not One Cache", "tldr": "A June 2026 POC: when native caches, BuildKit, or Incredibuild Build Cache help GitHub Actions on fresh, warm, or touched runners, with POC timings (not a controlled benchmark)."},
         {"slug": "wasted-cycles", "image": "https://zozo123.github.io/wasted-cycles/og.png", "title": "Wasted Cycles", "tldr": "Find the machine time blocking agent work: local traces and GitHub Actions latency, with a one-line installer."},
         {"slug": "deltaos-gym", "badge": "CBMC + kernel QA", "cta": "Inspect benchmark →", "image": "assets/og/deltaos-gym-card.png", "title": "DeltaOS Gym", "tldr": "Six Linux and eBPF coding tasks (Harbor format) graded by CBMC proofs, model checking, and Linux 7.1.4 kernel verifier: 0/71 wrong candidates accepted across 355 runs."},
         {"slug": "hermetic-agents-demo", "badge": "scripted demo", "cta": "Run the example →", "image": "https://zozo123.github.io/hermetic-agents-demo/og.png", "title": "Hermetic Agents", "tldr": "Deterministic demo: scripted code and test writers get the same spec but disjoint inputs; a QA arbiter with a hidden oracle blames the seeded wrong test. No language model is called."},
@@ -75,7 +92,7 @@
     },
     {
       "id": "science",
-      "no": "§ 02",
+      "no": "§ 03",
       "toc": "Papers & Science",
       "title_html": "Papers, Preprints <em>&amp;</em> Science",
       "sub": "Forkable compute, sandbox verification, and computational science — with PDFs, math audits, and code.",
@@ -94,7 +111,7 @@
     },
     {
       "id": "essays",
-      "no": "§ 03",
+      "no": "§ 04",
       "toc": "Deep Dives & Essays",
       "title_html": "Deep Dives <em>&amp;</em> Essays",
       "sub": "Longer reads and field reports on how software is being rearranged.",
@@ -111,7 +128,7 @@
     },
     {
       "id": "talks",
-      "no": "§ 04",
+      "no": "§ 05",
       "toc": "Talks",
       "title_html": "Talks",
       "sub": "Recordings, slides, and talk pages, newest first.",
@@ -129,7 +146,7 @@
     },
     {
       "id": "quant",
-      "no": "§ 05",
+      "no": "§ 06",
       "toc": "Quant Finance",
       "title_html": "Quant Finance",
       "sub": "Market microstructure, made touchable.",

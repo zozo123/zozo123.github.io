@@ -10,8 +10,11 @@ from __future__ import annotations
 import hashlib
 import html
 import json
-from datetime import date
+from datetime import date, datetime, timezone
+from email.utils import format_datetime
 from pathlib import Path
+
+import build_articles
 
 ROOT = Path(__file__).resolve().parents[1]
 SITE = "https://zozo123.github.io/"
@@ -112,6 +115,7 @@ def section(sec: dict, start: int) -> tuple[str, int]:
         closing = sec.get("plate") and i == len(items) - 1 and len(items) > 2 and (len(items) - 2) % 3 == 0
         cards.append(card(item, n, plate=bool(sec.get("plate") and (i == 0 or closing)), flip=bool(closing)))
     grid = "figure-grid figure-grid-2" if sec.get("grid2") else "figure-grid"
+    observatory = '<div class="observatory" data-observatory="full"></div>\n  ' if sec["id"] == "factories" else ""
     markup = f"""
 <section class="section" id="{h(sec['id'])}">
   <div class="asterism mono reveal" aria-hidden="true">✻&nbsp;&nbsp;✻&nbsp;&nbsp;✻</div>
@@ -120,7 +124,7 @@ def section(sec: dict, start: int) -> tuple[str, int]:
     <h2>{sec['title_html']}</h2>
     <p class="section-sub">{h(sec['sub'])}</p>
   </div>
-  <div class="{grid}">
+  {observatory}<div class="{grid}">
     {''.join(cards)}
   </div>
 </section>"""
@@ -199,6 +203,8 @@ def render(data: dict) -> str:
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&amp;family=Spectral:ital,wght@0,300;0,400;0,500;1,300;1,400&amp;family=IBM+Plex+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/visuals.css">
+<link rel="alternate" type="application/rss+xml" title="{h(NAME)} — Collected Works RSS" href="{SITE}feed.xml">
 <script type="application/ld+json">{json_ld(data)}</script>
 </head>
 <body class="no-js">
@@ -215,10 +221,11 @@ def render(data: dict) -> str:
     <a class="mono mast-id" href="{SITE}">Y.&nbsp;Eliaz — Collected&nbsp;Works</a>
     <nav class="mast-nav mono" aria-label="Primary">
       <a href="#work">Work</a>
-      <a href="#writing">§01 Agents</a>
-      <a href="#science">§02 Papers &amp; Science</a>
-      <a href="#essays">§03 Essays</a>
-      <a href="#talks">§04 Talks</a>
+      <a href="#factories">§01 Factories</a>
+      <a href="#writing">§02 Agents</a>
+      <a href="#science">§03 Papers</a>
+      <a href="#essays">§04 Essays</a>
+      <a href="#talks">§05 Talks</a>
       <a class="mast-feature" href="{SITE}the-living-layer/">THE LIVING LAYER</a>
       <a href="{HOME}">Profile&nbsp;↗</a>
       <a class="mast-gh" href="https://github.com/zozo123">GitHub&nbsp;↗</a>
@@ -270,7 +277,7 @@ def render(data: dict) -> str:
       <ol class="mono">
         <li><a href="#work"><span class="toc-no">✦</span><span class="toc-t">Selected work</span><span class="toc-dots"></span><span class="toc-n">{len(data['selected']):02d}</span></a></li>
         {toc}
-        <li><a href="#stats"><span class="toc-no">§06</span><span class="toc-t">Receipts</span><span class="toc-dots"></span><span class="toc-n">02</span></a></li>
+        <li><a href="#stats"><span class="toc-no">§{len(data['sections']) + 1:02d}</span><span class="toc-t">Receipts</span><span class="toc-dots"></span><span class="toc-n">02</span></a></li>
       </ol>
     </nav>
   </div>
@@ -323,7 +330,7 @@ def render(data: dict) -> str:
 <section class="section" id="stats">
   <div class="asterism mono reveal" aria-hidden="true">✻&nbsp;&nbsp;✻&nbsp;&nbsp;✻</div>
   <div class="section-head reveal">
-    <span class="mono section-no">§ 06</span>
+    <span class="mono section-no">§ {len(data['sections']) + 1:02d}</span>
     <h2>Receipts</h2>
     <p class="section-sub">Public activity, continuously updated.</p>
   </div>
@@ -355,6 +362,7 @@ def render(data: dict) -> str:
 </footer>
 
 <script src="js/main.js"></script>
+<script defer src="js/observatory.js"></script>
 </body>
 </html>
 """
@@ -451,14 +459,55 @@ def llms(data: dict) -> str:
     return "\n".join(lines) + "\n"
 
 
+def _rfc2822(iso_day: str) -> str:
+    dt = datetime.fromisoformat(f"{iso_day}T00:00:00+00:00").astimezone(timezone.utc)
+    return format_datetime(dt, usegmt=True)
+
+
+def feed(articles: list[dict], updated_iso: str) -> str:
+    """Deterministic RSS 2.0 feed for the canonical factory & systems essays."""
+    items = []
+    for art in sorted(articles, key=lambda a: a["date"], reverse=True):
+        url = f"{SITE}{art['slug']}/"
+        items.append(
+            f"""    <item>
+      <title>{h(art['title'])}</title>
+      <link>{h(url)}</link>
+      <guid isPermaLink="true">{h(url)}</guid>
+      <pubDate>{h(_rfc2822(art['date']))}</pubDate>
+      <description>{h(art['standfirst'])}</description>
+    </item>"""
+        )
+    joined = "\n".join(items)
+    return f"""<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>{h(NAME)} — Software Factories &amp; Collected Works</title>
+    <link>{SITE}</link>
+    <description>Architecture notes, interactive simulators, and research on Liquid Software Factories, forkable compute, and execution evidence.</description>
+    <language>en</language>
+    <lastBuildDate>{h(_rfc2822(updated_iso))}</lastBuildDate>
+    <atom:link href="{SITE}feed.xml" rel="self" type="application/rss+xml" />
+    <atom:link href="{HOME}updates/index.xml" rel="alternate" type="application/rss+xml" />
+{joined}
+  </channel>
+</rss>
+"""
+
+
 def main() -> None:
     data = json.loads((ROOT / "data" / "works.json").read_text(encoding="utf-8"))
+    articles_written = build_articles.build_all()
     (ROOT / "index.html").write_text(render(data), encoding="utf-8")
     (ROOT / "404.html").write_text(not_found(), encoding="utf-8")
     (ROOT / "sitemap.xml").write_text(sitemap(data), encoding="utf-8")
     (ROOT / "llms.txt").write_text(llms(data), encoding="utf-8")
+    (ROOT / "feed.xml").write_text(feed(build_articles.ARTICLES, data["updated"]), encoding="utf-8")
     (ROOT / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {SITE}sitemap.xml\n", encoding="utf-8")
-    print("wrote index.html, 404.html, sitemap.xml, llms.txt, robots.txt")
+    print(
+        "wrote index.html, 404.html, sitemap.xml, llms.txt, feed.xml, robots.txt "
+        f"+ {len(articles_written)} article pages"
+    )
 
 
 if __name__ == "__main__":

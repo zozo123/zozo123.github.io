@@ -1,17 +1,54 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
-    <title>Yossi Eliaz — Updates</title>
-    <link>https://yossieliaz.netlify.app/updates/</link>
-    <description>The updates page and feed have moved.</description>
+    <title>Yossi Eliaz — Software Factories &amp; Collected Works</title>
+    <link>https://zozo123.github.io/</link>
+    <description>Architecture notes, interactive simulators, and research on Liquid Software Factories, forkable compute, and execution evidence.</description>
     <language>en</language>
+    <lastBuildDate>Sat, 28 Nov 2026 00:00:00 GMT</lastBuildDate>
     <atom:link href="https://zozo123.github.io/feed.xml" rel="self" type="application/rss+xml" />
     <atom:link href="https://yossieliaz.netlify.app/updates/index.xml" rel="alternate" type="application/rss+xml" />
     <item>
-      <title>Updates feed moved</title>
-      <description>Subscribe to the current feed at yossieliaz.netlify.app/updates/index.xml.</description>
-      <link>https://yossieliaz.netlify.app/updates/index.xml</link>
-      <guid isPermaLink="false">legacy-feed-moved-2026-11-23</guid>
+      <title>Software Factory Glossary: Cells vs. Sandboxes vs. Machines</title>
+      <link>https://zozo123.github.io/software-factory-glossary/</link>
+      <guid isPermaLink="true">https://zozo123.github.io/software-factory-glossary/</guid>
+      <pubDate>Sat, 28 Nov 2026 00:00:00 GMT</pubDate>
+      <description>Why a Factory Cell is not a container, a Lease is not current epoch authority, and generating a candidate never confers merge permission.</description>
+    </item>
+    <item>
+      <title>History &amp; Lineage: Airflow Sandboxes to Liquid SWFactory &amp; ForgeFS</title>
+      <link>https://zozo123.github.io/factory-chronology/</link>
+      <guid isPermaLink="true">https://zozo123.github.io/factory-chronology/</guid>
+      <pubDate>Sat, 28 Nov 2026 00:00:00 GMT</pubDate>
+      <description>Tracing how upstream execution isolation, durable Factory Cells, Liquid Annealing, forkable sandboxes, and formal verification evolved across public commits and papers.</description>
+    </item>
+    <item>
+      <title>Evidence, Verification &amp; Publication Boundaries</title>
+      <link>https://zozo123.github.io/evidence-and-authority/</link>
+      <guid isPermaLink="true">https://zozo123.github.io/evidence-and-authority/</guid>
+      <pubDate>Sat, 28 Nov 2026 00:00:00 GMT</pubDate>
+      <description>Why generating a candidate, running its verifier, and authorizing publication must occupy disjoint trust zones across SWFactory, ForgeFS, NYC Four Doors, and DeltaOS Gym.</description>
+    </item>
+    <item>
+      <title>From Linear Pipelines to Dynamic Graphs &amp; Forkable Compute</title>
+      <link>https://zozo123.github.io/linear-to-dynamic-graphs/</link>
+      <guid isPermaLink="true">https://zozo123.github.io/linear-to-dynamic-graphs/</guid>
+      <pubDate>Fri, 16 Oct 2026 00:00:00 GMT</pubDate>
+      <description>Why generating per-issue Airflow DAG Python files breaks at scale — and how fixed lifecycle graphs host validated Plan.work DAGs and speculative fork waves.</description>
+    </item>
+    <item>
+      <title>The Physics of Autonomous Engineering</title>
+      <link>https://zozo123.github.io/physics-of-software-factories/</link>
+      <guid isPermaLink="true">https://zozo123.github.io/physics-of-software-factories/</guid>
+      <pubDate>Sun, 20 Sep 2026 00:00:00 GMT</pubDate>
+      <description>How Liquid Annealing and Phase-Aware Control turn defect counts, surface area, and verifier disagreement into measurable, strictly search-only feedback.</description>
+    </item>
+    <item>
+      <title>What Is a Liquid Software Factory?</title>
+      <link>https://zozo123.github.io/liquid-software-factory/</link>
+      <guid isPermaLink="true">https://zozo123.github.io/liquid-software-factory/</guid>
+      <pubDate>Mon, 07 Sep 2026 00:00:00 GMT</pubDate>
+      <description>Durable intent, disposable execution, singular authority, and deterministic convergence: why twenty parallel workers must never become twenty control planes.</description>
     </item>
   </channel>
 </rss>

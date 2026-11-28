@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <rect width="1200" height="630" fill="#f6f1e6"/>
+  <rect width="1200" height="8" fill="#97290f"/>
+  <text x="80" y="114" font-family="Menlo, monospace" font-size="22" fill="#97290f" letter-spacing="3">TAXONOMY &amp; DEFINITIONS · ARCHITECTURE REFERENCE</text>
+  <text x="76" y="218" font-family="Georgia, serif" font-size="78" fill="#191510">Factory Cells &amp; Glossary</text>
+  <text x="80" y="274" font-family="Georgia, serif" font-size="33" fill="#4a4237">Separating Factory Cells, sandboxes, VMs, epochs, and authority.</text>
+  <rect x="80" y="320" width="1040" height="220" fill="#191510"/>
+  <text font-family="Menlo, monospace" font-size="22" fill="#f6f1e6">
+    <tspan x="112" y="370"><tspan fill="#b8892c">Cell   :</tspan> durable (issue x target) identity + epoch + evidence</tspan>
+    <tspan x="112" y="420"><tspan fill="#b8892c">Sandbox:</tspan> disposable execution boundary (crashable / replaceable)</tspan>
+    <tspan x="112" y="470"><tspan fill="#b8892c">Lease  :</tspan> <tspan fill="#9fd18b">bounded capability · possession != current epoch authority</tspan></tspan>
+  </text>
+  <text x="80" y="596" font-family="Menlo, monospace" font-size="20" fill="#4a4237">Yossi Eliaz · Software Factory Primitive Taxonomy</text>
+</svg>

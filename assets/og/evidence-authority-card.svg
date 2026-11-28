@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <rect width="1200" height="630" fill="#f6f1e6"/>
+  <rect width="1200" height="8" fill="#97290f"/>
+  <text x="80" y="114" font-family="Menlo, monospace" font-size="22" fill="#97290f" letter-spacing="3">TRUST BOUNDARIES · BUILDING THE FACTORY</text>
+  <text x="76" y="218" font-family="Georgia, serif" font-size="78" fill="#191510">Evidence &amp; Authority</text>
+  <text x="80" y="274" font-family="Georgia, serif" font-size="33" fill="#4a4237">Why generation, independent checks, and publication must diverge.</text>
+  <rect x="80" y="320" width="1040" height="220" fill="#191510"/>
+  <text font-family="Menlo, monospace" font-size="22" fill="#f6f1e6">
+    <tspan x="112" y="370"><tspan fill="#b8892c">host   :</tspan> Ratchet · Requirement Trace · Delivery Guard · Adherence</tspan>
+    <tspan x="112" y="420"><tspan fill="#b8892c">reduce :</tspan> Evidence-Aware MapReduce refuses repeated evidence_ids</tspan>
+    <tspan x="112" y="470"><tspan fill="#b8892c">verdict:</tspan> <tspan fill="#9fd18b">verifier lives outside child · ForgeFS refuses stale reads</tspan></tspan>
+  </text>
+  <text x="80" y="596" font-family="Menlo, monospace" font-size="20" fill="#4a4237">Yossi Eliaz · nyc-talk · boltzmann-mapreduce · ariflow-swfactory</text>
+</svg>

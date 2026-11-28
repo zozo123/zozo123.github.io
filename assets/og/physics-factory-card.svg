@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <rect width="1200" height="630" fill="#f6f1e6"/>
+  <rect width="1200" height="8" fill="#97290f"/>
+  <text x="80" y="114" font-family="Menlo, monospace" font-size="22" fill="#97290f" letter-spacing="3">PHYSICS OF CONTROL · COMMITS 22f0109 &amp; edb1fa0 (SEP 2026)</text>
+  <text x="76" y="218" font-family="Georgia, serif" font-size="78" fill="#191510">Autonomous Engineering</text>
+  <text x="80" y="274" font-family="Georgia, serif" font-size="33" fill="#4a4237">Liquid annealing, six factory phases, and search-only control.</text>
+  <rect x="80" y="320" width="1040" height="220" fill="#191510"/>
+  <text font-family="Menlo, monospace" font-size="22" fill="#f6f1e6">
+    <tspan x="112" y="370"><tspan fill="#b8892c">phases:</tspan> gas | liquid | critical | glass | jammed | <tspan fill="#9fd18b">crystal</tspan></tspan>
+    <tspan x="112" y="420"><tspan fill="#b8892c">energy:</tspan> E_d = 8*blockers + 3*majors + 0.75*minors + red_suite</tspan>
+    <tspan x="112" y="470"><tspan fill="#b8892c">bound :</tspan> <tspan fill="#9fd18b">authority = "search-only" · crystal != permission to merge</tspan></tspan>
+  </text>
+  <text x="80" y="596" font-family="Menlo, monospace" font-size="20" fill="#4a4237">Yossi Eliaz · swfactory/liquid_annealing.py &amp; phase_control.py</text>
+</svg>
