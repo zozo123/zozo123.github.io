@@ -101,7 +101,7 @@
 /* Viewport & Single-Row Masthead Guards */
 @media (min-width: 641px) and (max-width: 1140px) {
   .mast-nav { gap: 12px; font-size: 11px; }
-  .mast-nav a[href="#essays"], .mast-nav a[href="#talks"] { display: none; }
+  .mast-nav a[href$="#essays"], .mast-nav a[href$="#talks"] { display: none; }
 }
 @media (max-width: 900px) {
   .obs-grid { grid-template-columns: 1fr; }

@@ -353,7 +353,7 @@ def render(data: dict) -> str:
       <span class="mono">Stack Overflow — 0x90</span>
     </a>
     <a href="https://github.com/zozo123" class="stat-embed">
-      <img src="https://github-readme-streak-stats-six-orcin.vercel.app/?user=zozo123&amp;mode=weekly&amp;date_format=M%20j%5B%2C%20Y%5D" alt="GitHub weekly contribution streak for zozo123" width="495" height="195" loading="lazy" decoding="async">
+      <img src="https://github-readme-streak-stats-six-orcin.vercel.app/?user=zozo123&amp;mode=weekly&amp;date_format=M%20j%5B%2C%20Y%5D&amp;hide_border=true&amp;stroke=d9cdb5&amp;ring=c23a1e&amp;fire=c23a1e&amp;currStreakNum=191510&amp;sideNums=191510&amp;currStreakLabel=97290f&amp;sideLabels=4a4237&amp;dates=6f6657&amp;background=fffdf7" alt="GitHub weekly contribution streak for zozo123" width="495" height="195" loading="lazy" decoding="async">
       <span class="mono">GitHub streak — weekly</span>
     </a>
   </div>

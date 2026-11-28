@@ -213,6 +213,7 @@ class PropertySuite(unittest.TestCase):
 
         data = json.loads((ROOT / "data" / "works.json").read_text("utf-8"))
         visuals_css = (ROOT / "css" / "visuals.css").read_text("utf-8")
+        self.assertIn('href$="#essays"', visuals_css, "Subpage masthead rule must use href$ suffix matching")
         has_odd_span = ".figure-grid-2 > .figure-card:last-child:nth-child(odd)" in visuals_css
         for sec in data["sections"]:
             if sec.get("grid2") and (len(sec["items"]) % 2 != 0):
