@@ -216,7 +216,7 @@ def render(data: dict) -> str:
     <nav class="mast-nav mono" aria-label="Primary">
       <a href="#work">Work</a>
       <a href="#writing">§01 Agents</a>
-      <a href="#science">§02 Science</a>
+      <a href="#science">§02 Papers &amp; Science</a>
       <a href="#essays">§03 Essays</a>
       <a href="#talks">§04 Talks</a>
       <a class="mast-feature" href="{SITE}the-living-layer/">THE LIVING LAYER</a>

@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <rect width="1200" height="630" fill="#f6f1e6"/>
+  <rect width="1200" height="8" fill="#97290f"/>
+  <text x="80" y="114" font-family="Menlo, monospace" font-size="22" fill="#97290f" letter-spacing="3">LETTER MANUSCRIPT (WIP) · DYNAMICAL SYSTEMS</text>
+  <text x="76" y="218" font-family="Georgia, serif" font-size="84" fill="#191510">Three-Body Orbit Atlas</text>
+  <text x="80" y="274" font-family="Georgia, serif" font-size="31" fill="#4a4237">Continuation geometry resolves branch splitting in unequal-mass orbits.</text>
+  <rect x="80" y="320" width="1040" height="220" fill="#191510"/>
+  <text font-family="Menlo, monospace" font-size="22" fill="#f6f1e6">
+    <tspan x="112" y="370"><tspan fill="#b8892c">baseline:</tspan> Li-Li-Liao catalog (135,445 unequal-mass orbits)</tspan>
+    <tspan x="112" y="420"><tspan fill="#b8892c">verify  :</tspan> <tspan fill="#9fd18b">60-digit BigFloat closure &amp; Floquet (+1 / Krein Hopf)</tspan></tspan>
+    <tspan x="112" y="470"><tspan fill="#b8892c">gates   :</tspan> manuscript prose fenced by machine-checked release claims</tspan>
+  </text>
+  <text x="80" y="596" font-family="Menlo, monospace" font-size="20" fill="#4a4237">Ori Chamo &amp; Yossi Eliaz · github.com/zozo123/threebody-closing-the-open</text>
+</svg>

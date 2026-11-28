@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <rect width="1200" height="630" fill="#f6f1e6"/>
+  <rect width="1200" height="8" fill="#97290f"/>
+  <text x="80" y="114" font-family="Menlo, monospace" font-size="22" fill="#97290f" letter-spacing="3">PHYSICS-GUIDED FORKABLE COMPUTE · OCT 2026 · PAPER</text>
+  <text x="76" y="218" font-family="Georgia, serif" font-size="84" fill="#191510">Evidence Frontiers</text>
+  <text x="80" y="274" font-family="Georgia, serif" font-size="34" fill="#4a4237">Speculate on execution, never on the authority to declare success.</text>
+  <rect x="80" y="320" width="1040" height="220" fill="#191510"/>
+  <text font-family="Menlo, monospace" font-size="22" fill="#f6f1e6">
+    <tspan x="112" y="370"><tspan fill="#b8892c">frontier A:</tspan> execution runs ahead on provisional branches</tspan>
+    <tspan x="112" y="420"><tspan fill="#b8892c">frontier B:</tspan> <tspan fill="#9fd18b">trusted evidence advances only across external checks</tspan></tspan>
+    <tspan x="112" y="470"><tspan fill="#b8892c">methods   :</tspan> committor · VOI scheduling · paired CRN controls</tspan>
+  </text>
+  <text x="80" y="596" font-family="Menlo, monospace" font-size="20" fill="#4a4237">Yossi Eliaz · evidence-frontiers.pdf (4 pages + verify_equations.py)</text>
+</svg>
