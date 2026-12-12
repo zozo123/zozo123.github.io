@@ -404,7 +404,7 @@ def not_found() -> str:
 
 
 def sitemap(data: dict) -> str:
-    urls = [SITE] + [page_url(i) for i in data["selected"] if page_url(i).startswith(SITE)] + [data["featured"]["url"]]
+    urls = [SITE, SITE + "forgefs/"] + [page_url(i) for i in data["selected"] if page_url(i).startswith(SITE)] + [data["featured"]["url"]]
     for item in (i for sec in data["sections"] for i in sec["items"]):
         urls += [page_url(item)] + item.get("alternates", [])
     seen, rows = set(), []
