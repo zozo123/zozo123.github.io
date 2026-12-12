@@ -80,11 +80,11 @@ ARTICLES = [
         "meta": [
             ("Author", "Yossi Eliaz"),
             ("Git author date", "2026-09-07 (commit 9904a93) &amp; 2026-09-06 (cells 05f35f0)"),
-            ("Primary source", '<a href="https://github.com/zozo123/ariflow-swfactory/blob/main/docs/liquid-methodology.md">docs/liquid-methodology.md</a>'),
+            ("Primary source", '<a href="https://github.com/zozo123/crystalfab/blob/main/docs/liquid-methodology.md">docs/liquid-methodology.md</a>'),
         ],
         "og": "assets/og/liquid-factory-card.png",
         "body": f"""
-<p><strong>Create entropy where exploration benefits from it; destroy entropy before promotion.</strong> That single rule summarizes the Liquid Software Factory methodology codified in <a href="https://github.com/zozo123/ariflow-swfactory/commit/9904a93e9821c99b5fe119879b628734dcaeb64f">commit <code>9904a93</code></a> inside <a href="https://github.com/zozo123/ariflow-swfactory"><code>zozo123/ariflow-swfactory</code></a> (Git author date: September 7, 2026; documented here as public repository history rather than an external priority claim).</p>
+<p><strong>Create entropy where exploration benefits from it; destroy entropy before promotion.</strong> That single rule summarizes the Liquid Software Factory methodology codified in <a href="https://github.com/zozo123/crystalfab/commit/9904a93e9821c99b5fe119879b628734dcaeb64f">commit <code>9904a93</code></a> inside <a href="https://github.com/zozo123/crystalfab"><code>zozo123/ariflow-swfactory</code></a> (Git author date: September 7, 2026; documented here as public repository history rather than an external priority claim).</p>
 <blockquote>Parallelism is cheap. Authority is singular. Twenty workers may explore candidate fixes; they do not get twenty schedulers, twenty Cell epochs, or twenty competing rights to publish to <code>main</code>.</blockquote>
 <figure class="diagram-figure">{ARCH_SVG}<figcaption class="diagram-caption">Fig. 1 — Separating broad exploratory entropy inside disposable sandboxes from singular epoch-fenced verification and human promotion.</figcaption></figure>
 <h2>1. Disposable execution vs. durable control plane</h2>
@@ -114,11 +114,11 @@ ARTICLES = [
         "meta": [
             ("Author", "Yossi Eliaz"),
             ("Git author dates", "2026-09-16 (22f0109) &amp; 2026-09-20 (edb1fa0)"),
-            ("Modules", '<a href="https://github.com/zozo123/ariflow-swfactory/blob/main/src/swfactory/liquid_annealing.py">liquid_annealing.py</a> · <a href="https://github.com/zozo123/ariflow-swfactory/blob/main/src/swfactory/phase_control.py">phase_control.py</a>'),
+            ("Modules", '<a href="https://github.com/zozo123/crystalfab/blob/main/src/swfactory/liquid_annealing.py">liquid_annealing.py</a> · <a href="https://github.com/zozo123/crystalfab/blob/main/src/swfactory/phase_control.py">phase_control.py</a>'),
         ],
         "og": "assets/og/physics-factory-card.png",
         "body": """
-<p>Calling an AI workflow “liquid” or “annealed” is empty metaphor unless it produces falsifiable diagnostics. In <code>zozo123/ariflow-swfactory</code> (<a href="https://github.com/zozo123/ariflow-swfactory/commit/22f01091034b84e405c7fc31748966e044160558"><code>22f0109</code></a> and <a href="https://github.com/zozo123/ariflow-swfactory/commit/edb1fa0"><code>edb1fa0</code></a>), review convergence and swarm search posture emit dimensionless order parameters mirrored across Python (<code>swfactory.phase_control</code>) and Rust (<code>swf_domain::phase_control</code>).</p>
+<p>Calling an AI workflow “liquid” or “annealed” is empty metaphor unless it produces falsifiable diagnostics. In <code>zozo123/ariflow-swfactory</code> (<a href="https://github.com/zozo123/crystalfab/commit/22f01091034b84e405c7fc31748966e044160558"><code>22f0109</code></a> and <a href="https://github.com/zozo123/crystalfab/commit/edb1fa0"><code>edb1fa0</code></a>), review convergence and swarm search posture emit dimensionless order parameters mirrored across Python (<code>swfactory.phase_control</code>) and Rust (<code>swf_domain::phase_control</code>).</p>
 <blockquote>Every phase assessment emits <code>{"authority": "search-only"}</code>. <em>Crystal</em> means “verify exact bytes now” — never permission to skip a human gate or self-merge.</blockquote>
 <h2>Interactive Liquid Annealing &amp; Phase Simulator</h2>
 <p>Adjust blockers, major defects, diff breadth, risky files, lane completion, and test status below. This runs the exact formulas implemented in <code>src/swfactory/liquid_annealing.py</code>:</p>
@@ -153,16 +153,16 @@ crossing_prob    = exp(-barrier / max(T, 0.05))</code></pre>
         "meta": [
             ("Author", "Yossi Eliaz"),
             ("References", "Airflow Summit 2026 · Cambridge SRG · Oct 2026 commits dada479, c4ee502"),
-            ("Docs", '<a href="https://github.com/zozo123/ariflow-swfactory/blob/main/docs/lifecycle.md">lifecycle.md</a> · <a href="https://github.com/zozo123/cam-talk-london-26/tree/main/speculative-sandboxes">Cambridge papers</a>'),
+            ("Docs", '<a href="https://github.com/zozo123/crystalfab/blob/main/docs/lifecycle.md">lifecycle.md</a> · <a href="https://github.com/zozo123/cam-talk-london-26/tree/main/speculative-sandboxes">Cambridge papers</a>'),
         ],
         "og": "assets/og/dynamic-graphs-card.png",
         "body": f"""
 <p>Early AI coding loops look linear: prompt, edit, test, pray. Yet real repository work splits cleanly into independent leaves — tests, schema updates, docs, isolated adapters — while the <em>governance lifecycle</em> (intake, human intent gate, plan gate, build/review, delivery, cleanup) must remain predictable. Dynamically rewriting Airflow Python DAG files for every issue creates scheduler churn and unbounded DAG cardinality.</p>
 <figure class="diagram-figure">{GRAPH_SVG}<figcaption class="diagram-caption">Fig. 2 — Fixed Airflow scheduling above data-only Plan.work DAGs (max 64 nodes) and opt-in swfactory.fork_wave child forks.</figcaption></figure>
 <h2>1. Fixed control graph, dynamic data graph</h2>
-<p>As documented in <a href="https://github.com/zozo123/ariflow-swfactory/blob/main/docs/lifecycle.md"><code>docs/lifecycle.md</code></a>, <code>swfactory</code> keeps the Airflow DAG topology constant per blueprint while validating each issue's <code>plan.json</code> as an explicit data DAG (<code>&lt;= 64</code> nodes, rejecting cycles, undeclared files, duplicate IDs, and missing dependencies). Work nodes declare a <code>parallel_safe</code> hint — always safe to serialize, or fanned out when admission gates pass.</p>
+<p>As documented in <a href="https://github.com/zozo123/crystalfab/blob/main/docs/lifecycle.md"><code>docs/lifecycle.md</code></a>, <code>swfactory</code> keeps the Airflow DAG topology constant per blueprint while validating each issue's <code>plan.json</code> as an explicit data DAG (<code>&lt;= 64</code> nodes, rejecting cycles, undeclared files, duplicate IDs, and missing dependencies). Work nodes declare a <code>parallel_safe</code> hint — always safe to serialize, or fanned out when admission gates pass.</p>
 <h2>2. Hard admission gates for fork waves</h2>
-<p>Codified in <a href="https://github.com/zozo123/ariflow-swfactory/commit/c4ee502c3845bfb0ea1234d6c32cce7e7f71b3bc">commit <code>c4ee502</code></a> (Oct 16, 2026) and generalized in the Cambridge companion papers (<a href="https://github.com/zozo123/cam-talk-london-26/blob/main/speculative-sandboxes/acceptance-aware-forkable-compute.pdf">Speculative Sandboxes</a> &amp; <a href="https://github.com/zozo123/cam-talk-london-26/blob/main/speculative-sandboxes/physics-guided/evidence-frontiers.pdf">Evidence Frontiers</a>), a wave only forks when every boundary holds:</p>
+<p>Codified in <a href="https://github.com/zozo123/crystalfab/commit/c4ee502c3845bfb0ea1234d6c32cce7e7f71b3bc">commit <code>c4ee502</code></a> (Oct 16, 2026) and generalized in the Cambridge companion papers (<a href="https://github.com/zozo123/cam-talk-london-26/blob/main/speculative-sandboxes/acceptance-aware-forkable-compute.pdf">Speculative Sandboxes</a> &amp; <a href="https://github.com/zozo123/cam-talk-london-26/blob/main/speculative-sandboxes/physics-guided/evidence-frontiers.pdf">Evidence Frontiers</a>), a wave only forks when every boundary holds:</p>
 <ul>
   <li><strong>Immutable parent checkpoint:</strong> parent parked cleanly; every child verifies <code>HEAD == checkpoint</code> before launching an agent.</li>
   <li><strong>Budget &amp; lease isolation:</strong> sibling leases expire no later than the stage TTL and carry deterministic idempotency keys.</li>
@@ -180,7 +180,7 @@ crossing_prob    = exp(-barrier / max(T, 0.05))</code></pre>
         "date": "2026-11-28",
         "meta": [
             ("Author", "Yossi Eliaz"),
-            ("Sources", '<a href="https://github.com/zozo123/ariflow-swfactory/blob/main/docs/system-map.md">system-map.md</a> · <a href="https://github.com/zozo123/ariflow-swfactory/blob/main/docs/liquid-methodology.md">liquid-methodology.md</a> · <a href="https://github.com/zozo123/forgefs">ForgeFS</a>'),
+            ("Sources", '<a href="https://github.com/zozo123/crystalfab/blob/main/docs/system-map.md">system-map.md</a> · <a href="https://github.com/zozo123/crystalfab/blob/main/docs/liquid-methodology.md">liquid-methodology.md</a> · <a href="https://github.com/zozo123/forgefs">ForgeFS</a>'),
         ],
         "og": "assets/og/glossary-card.png",
         "body": """
@@ -225,8 +225,8 @@ crossing_prob    = exp(-barrier / max(T, 0.05))</code></pre>
 <ol>
   <li><strong>Stage 1 — Upstream Isolation &amp; Build Determinism:</strong> Landed <a href="https://github.com/apache/airflow/pull/68847"><code>SandboxToolset (#68847)</code></a> in Apache Airflow (Aug 13, 2026) plus Islo/Boat/OpenSandbox/OpenShell backends, <a href="https://github.com/zozo123/zozo123/blob/main/UPSTREAM.md#bazelbuildbazel--7-landed-via-copybara">Bazel Copybara reproducibility fixes</a>, and 66 PRs in OpenClaw Crabbox.</li>
   <li><strong>Stage 2 — Durable Software Factory Control Plane:</strong> Released <code>swfactory 1.0</code> (Sep 3, commit <code>273d7ed</code>) and Factory Cell / epoch fencing (Sep 6, commit <code>05f35f0</code>), proving Airflow could own lifecycle retries while sandboxes stayed ephemeral.</li>
-  <li><strong>Stage 3 — Liquid Methodology &amp; Phase-Aware Control:</strong> Codified <a href="../liquid-software-factory/">Liquid methodology</a> (Sep 7, <code>9904a93</code>), <a href="../physics-of-software-factories/">Liquid annealed review</a> (Sep 16, <code>22f0109</code>), and cross-language Python/Rust <a href="https://github.com/zozo123/ariflow-swfactory/blob/main/docs/phase-control.md">phase control</a> (Sep 20, <code>edb1fa0</code>).</li>
-  <li><strong>Stage 4 — Forkable Compute, Four Doors &amp; Formal Proof Suites:</strong> Authored <a href="https://arxiv.org/abs/2607.09689"><code>arXiv:2607.09689</code></a>, Cambridge SRG speculative papers (Oct 13–15), live <a href="https://github.com/zozo123/ariflow-swfactory/commit/c4ee502c3845bfb0ea1234d6c32cce7e7f71b3bc"><code>fork_wave</code></a> execution (Oct 16), Zenity NYC verification boundary paper (Oct 21), <a href="https://github.com/zozo123/forgefs">ForgeFS v0.4.0</a> concurrent stale-read refusal, and <a href="https://zozo123.github.io/deltaos-gym/">DeltaOS Gym</a> CBMC/eBPF grading.</li>
+  <li><strong>Stage 3 — Liquid Methodology &amp; Phase-Aware Control:</strong> Codified <a href="../liquid-software-factory/">Liquid methodology</a> (Sep 7, <code>9904a93</code>), <a href="../physics-of-software-factories/">Liquid annealed review</a> (Sep 16, <code>22f0109</code>), and cross-language Python/Rust <a href="https://github.com/zozo123/crystalfab/blob/main/docs/phase-control.md">phase control</a> (Sep 20, <code>edb1fa0</code>).</li>
+  <li><strong>Stage 4 — Forkable Compute, Four Doors &amp; Formal Proof Suites:</strong> Authored <a href="https://arxiv.org/abs/2607.09689"><code>arXiv:2607.09689</code></a>, Cambridge SRG speculative papers (Oct 13–15), live <a href="https://github.com/zozo123/crystalfab/commit/c4ee502c3845bfb0ea1234d6c32cce7e7f71b3bc"><code>fork_wave</code></a> execution (Oct 16), Zenity NYC verification boundary paper (Oct 21), <a href="https://github.com/zozo123/forgefs">ForgeFS v0.4.0</a> concurrent stale-read refusal, and <a href="https://zozo123.github.io/deltaos-gym/">DeltaOS Gym</a> CBMC/eBPF grading.</li>
 </ol>""",
     },
     {
