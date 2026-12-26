@@ -1,6 +1,6 @@
 # Yossi Eliaz: Writing & experiments
 
-> Yossi Eliaz — Principal Engineer, AI Systems · Incredibuild. Current work: AI execution infrastructure (agent sandboxes, CI runners, caching, build acceleration), GTM strategy, and technical partnerships at Incredibuild / islo.dev. Earlier work: computational genomics (3D genome, Hi-C, ENCODE pipelines, CRISPR), autonomous-driving perception at Mobileye, and physics (PhD, University of Houston). Senior Lecturer at HIT.
+> Yossi Eliaz — Principal Engineer, AI Systems · Incredibuild. Current work: AI execution infrastructure (agent sandboxes, CI runners, caching, build acceleration), GTM strategy, and technical partnerships at Incredibuild. Earlier work: computational genomics (3D genome, Hi-C, ENCODE pipelines, CRISPR), autonomous-driving perception at Mobileye, and physics. PhD from the University of Houston. Senior Lecturer at HIT.
 
 This site collects Yossi Eliaz's writing, field guides, and live experiments. Professional profile, CV, and publications: https://yossieliaz.netlify.app/ (research index: https://yossieliaz.netlify.app/research/).
 
@@ -32,20 +32,20 @@ This site collects Yossi Eliaz's writing, field guides, and live experiments. Pr
 - [Hermetic Agents](https://zozo123.github.io/hermetic-agents-demo/): Deterministic demo: scripted code and test writers get the same spec but disjoint inputs; a QA arbiter with a hidden oracle blames the seeded wrong test. No language model is called.
 - [Bazel 9 × monty](https://zozo123.github.io/bazel-monty/): Building pydantic/monty with Bazel 9 and a remote cache: 121 s cold, 15.7 s fully cached.
 - [AI Sandbox Landscape](https://zozo123.github.io/sandbox-landscape/): A map of the execution-sandbox ecosystem.
-- [One Lab Per Kernel](https://zozo123.github.io/sol-exec-bench/): A technical design for running a GPU-kernel research loop (SOL-ExecBench) reproducibly on Islo sandboxes.
+- [One Lab Per Kernel](https://zozo123.github.io/sol-exec-bench/): A technical design for running a GPU-kernel research loop (SOL-ExecBench) reproducibly in sandboxes.
 - [Rust It Up](https://zozo123.github.io/rust-it-up/): Prototype: paste a public GitHub repo to get an illustrative Rust-migration scorecard. The scanner is mocked; estimates are not audited.
-- [Inferoa Flight Recorder (unofficial demo)](https://zozo123.github.io/inferoa-demo/): Unofficial demo of agentic-in/inferoa: a client-side simulation of prefix caching, context compression, and routing, plus receipts from real vLLM runs in islo.dev sandboxes.
-- [Agentic Airbyte](https://zozo123.github.io/agentic-airbyte/): Design for agent-driven ETL, plus one verified run: 50,000 rows from ClickHouse to DuckDB in an islo.dev sandbox. Not affiliated with Airbyte.
+- [Inferoa Flight Recorder (unofficial demo)](https://zozo123.github.io/inferoa-demo/): Unofficial demo of agentic-in/inferoa: a client-side simulation of prefix caching, context compression, and routing, plus receipts from real vLLM runs in sandboxes.
+- [Agentic Airbyte](https://zozo123.github.io/agentic-airbyte/): Design for agent-driven ETL, plus one verified run: 50,000 rows from ClickHouse to DuckDB in a sandbox. Not affiliated with Airbyte.
 - [Evals or You're Blind](https://zozo123.github.io/demo-evals-pydantic-islo-crabbox/): Runnable demo after Joshua Görner's PyCon DE 2026 talk: Pydantic Evals grade a Pydantic AI build-triage agent offline, live, or on a disposable crabbox box.
-- [Repo2RLEnv × Crabbox](https://zozo123.github.io/repo2rlenv-crabbox-demo/): Demo record: scoring Repo2RLEnv pr_diff tasks on an islo.dev sandbox via crabbox, about 50 s per task.
-- [Odysseus × Crabbox](https://zozo123.github.io/odysseus-crabbox-demo/): Demo: run odysseus-dev's Odysseus AI workspace, and its agent's code, on throwaway islo.dev microVMs via openclaw/crabbox, from a fork's one-file crabbox.sh.
+- [Repo2RLEnv × Crabbox](https://zozo123.github.io/repo2rlenv-crabbox-demo/): Demo record: scoring Repo2RLEnv pr_diff tasks in a sandbox via Crabbox, about 50 s per task.
+- [Odysseus × Crabbox](https://zozo123.github.io/odysseus-crabbox-demo/): Demo: run odysseus-dev's Odysseus AI workspace, and its agent's code, on throwaway microVMs via openclaw/crabbox, from a fork's one-file crabbox.sh.
 - [Tiny Long-Memory Benchmark (toy demo)](https://zozo123.github.io/longmem-mini-on-islo/): A LongMemEval-style toy benchmark fanned out across sandboxes.
-- [Meta-harness on Islo](https://zozo123.github.io/meta-harness-on-islo-page/): A deterministic simulation of harness optimization: scripted agent, pattern-matching proposer, five toy tasks.
-- [env-rosetta](https://zozo123.github.io/env-rosetta-page/): Demo: @adithya-s-k's Wordle env from RL_Envs_101 in four RL frameworks (OpenEnv, ORS, NeMo Gym, Verifiers); two ran in islo.dev sandboxes, and the sample rollouts are scripted.
-- [Crabbox Runner for RustRover](https://zozo123.github.io/rust-rover-plugin-crabbox/): MVP plugin: run cargo test and clippy from RustRover through the OpenClaw Crabbox CLI on remote Crabbox runners or Islo sandboxes.
+- [Meta-harness in sandboxes](https://zozo123.github.io/meta-harness-on-islo-page/): A deterministic simulation of harness optimization: scripted agent, pattern-matching proposer, five toy tasks.
+- [env-rosetta](https://zozo123.github.io/env-rosetta-page/): Demo: @adithya-s-k's Wordle env from RL_Envs_101 in four RL frameworks (OpenEnv, ORS, NeMo Gym, Verifiers); two ran in sandboxes, and the sample rollouts are scripted.
+- [Crabbox Runner for RustRover](https://zozo123.github.io/rust-rover-plugin-crabbox/): MVP plugin: run cargo test and clippy from RustRover through the OpenClaw Crabbox CLI on remote Crabbox runners or sandboxes.
 - [Gemma System One](https://zozo123.github.io/gemma-to-jev/): Research prototype: Gemma 3 4B as a one-forward-pass decision function in native Rust, with shared-state inference across many questions.
-- [Pokeloop](https://zozo123.github.io/pokeloop/): Demo: a genetic-algorithm loop over LLM system prompts, designed to fan out across parallel islo.dev sandboxes, with a Pokémon Crystal-style viewer. Results are a scripted playback; no agent was trained.
-- [unity-loop](https://zozo123.github.io/unity-loop-page/): Proof of concept: Claude proposes and scores CSS variants around one fixed Unity WebGL scene (Lightning VFX by @MirzaBeig), each served from its own islo.dev sandbox. Scores shown come from a deterministic offline demo.
+- [Pokeloop](https://zozo123.github.io/pokeloop/): Demo: a genetic-algorithm loop over LLM system prompts, designed to fan out across parallel sandboxes, with a Pokémon Crystal-style viewer. Results are a scripted playback; no agent was trained.
+- [unity-loop](https://zozo123.github.io/unity-loop-page/): Proof of concept: Claude proposes and scores CSS variants around one fixed Unity WebGL scene (Lightning VFX by @MirzaBeig), each served from its own sandbox. Scores shown come from a deterministic offline demo.
 - [wolfram-fb0](https://zozo123.github.io/wolfram-fb0/): Can a 1B local model write x86-64 assembly for Rule 30 inside a VM? First 3 iterations: not yet.
 
 ## Papers & Science
@@ -55,7 +55,7 @@ This site collects Yossi Eliaz's writing, field guides, and live experiments. Pr
 - [Evidence Frontiers: Physics-Guided Speculative Sandboxes](https://github.com/zozo123/cam-talk-london-26/blob/main/speculative-sandboxes/physics-guided/evidence-frontiers.pdf): Follow-up paper decoupling a private execution frontier from a controller-owned trusted evidence frontier via committor/VOI scheduling and paired CRN designs while fencing adaptive selection bias. [Equation audit & protocol](https://github.com/zozo123/cam-talk-london-26/tree/main/speculative-sandboxes/physics-guided)
 - [Your Agent Escaped Without Escaping the Sandbox](https://github.com/zozo123/nyc-talk/blob/main/paper/paper.pdf): Zenity NYC paper and replayable bubblewrap/mount/loopback-HTTP lab across four sandbox doors (key, folder, wire, verdict), showing how workspace edits can flip a read-only checker unless truth stays outside. [Slides & controller lab](https://github.com/zozo123/nyc-talk)
 - [Three-Body Orbit Atlas: Continuation Geometry](https://github.com/zozo123/threebody-closing-the-open): Letter manuscript in progress with Ori Chamo: 60-digit Floquet verification (+1 and Krein Hamiltonian–Hopf) over the Li–Li–Liao catalog with machine-checked completeness bounds. [Floquet status & bounds](https://github.com/zozo123/threebody-closing-the-open/blob/main/research/CLOSURE_STATUS_2026-08-15.md)
-- [Reference Broadcast by VM Snapshot](https://zozo123.github.io/genomics-sandboxes/): Demo on islo.dev: warm one sandbox with the GRCh38 reference, snapshot it, then fork it copy-on-write per chromosome for 24-shard genomic scatter-gather. [Source](https://github.com/zozo123/genomics-sandboxes)
+- [Reference Broadcast by VM Snapshot](https://zozo123.github.io/genomics-sandboxes/): Demo: warm one sandbox with the GRCh38 reference, snapshot it, then fork it copy-on-write per chromosome for 24-shard genomic scatter-gather. [Source](https://github.com/zozo123/genomics-sandboxes)
 - [Open Physics Problems](https://zozo123.github.io/open-physics-problems/): 112 open physics problems mapped like open mathematics: publication cultures, refutability, and ten-day agentic sprints. [GitHub](https://github.com/zozo123/open-physics-problems)
 - [Peer-Reviewed Research: iScience (2026), Protein Science (2025) & Genomics](https://yossieliaz.netlify.app/research/): Tumor cell identity across 14 cancer types (iScience 2026), CaXML protein-ion ML (Protein Science 2025), 3D genome compartments (Nature Communications 2021/2023), actomyosin networks (PNAS 2020), and PhD thesis. [iScience 2026 (PMC)](https://pmc.ncbi.nlm.nih.gov/articles/PMC13010111/) [Google Scholar](https://scholar.google.com/citations?user=NL1ZyOgAAAAJ)
 
@@ -82,7 +82,7 @@ This site collects Yossi Eliaz's writing, field guides, and live experiments. Pr
 ## Quant Finance
 
 - [How Market Making Works](https://zozo123.github.io/market-making-sandbox/): 13 in-browser simulations, from the limit order book to Avellaneda–Stoikov, Glosten–Milgrom, and Kyle's λ.
-- [Avellaneda–Stoikov, in a Sandbox](https://zozo123.github.io/microprice-sandbox/): A synthetic reproduction of the Avellaneda–Stoikov vs symmetric market-maker comparison from Sasson, Ho & Samson (Stanford MSE448, 2018), run in an Islo sandbox in about 90 seconds with no local Python. The qualitative result reproduces; the dollar magnitudes do not.
+- [Avellaneda–Stoikov, in a Sandbox](https://zozo123.github.io/microprice-sandbox/): A synthetic reproduction of the Avellaneda–Stoikov vs symmetric market-maker comparison from Sasson, Ho & Samson (Stanford MSE448, 2018), run in a sandbox in about 90 seconds with no local Python. The qualitative result reproduces; the dollar magnitudes do not.
 
 ## Profiles
 

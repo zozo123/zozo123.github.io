@@ -194,7 +194,7 @@ def selected_card(item: dict) -> str:
     live = "● live" if page_url(item).startswith(SITE) else "● code"
     return (
         f'<article class="figure-card selected-card reveal">'
-        f'<a class="figure-thumb" href="{h(page_url(item))}" tabindex="-1" aria-hidden="true"><img src="{h(thumb(item))}" alt="" width="760" height="400" decoding="async"></a>'
+        f'<a class="figure-thumb" href="{h(page_url(item))}" tabindex="-1" aria-hidden="true"><img src="{h(thumb(item))}" alt="" width="760" height="400" loading="lazy" decoding="async"></a>'
         f'<span class="fig-caption"><span class="fc-no">{h(item["kicker"])}</span><span class="fc-live">{live}</span></span>'
         f'<span class="figure-body"><a class="figure-title" href="{h(page_url(item))}">{h(item["title"])}</a><span class="figure-tldr">{h(item["tldr"])}</span><a class="mono figure-link" href="{h(item["link_url"])}">{h(item["link"])}</a></span>'
         "</article>"
@@ -278,9 +278,9 @@ def render(data: dict) -> str:
       <p class="hero-abstract">
         <span class="mono abstract-label">Abstract</span>
         <strong>{h(TITLE)}</strong><br>AI, Genomics, Physics.
-        At Incredibuild / islo.dev, I build AI execution infrastructure and lead GTM strategy and technical partnerships.
+        At Incredibuild, I build AI execution infrastructure and lead GTM strategy and technical partnerships.
         My background spans Linux kernels, computational genomics, and machine learning for autonomous driving.
-        <span class="thin">I have a PhD in physics and teach software engineering at HIT.</span>
+        <span class="thin">I have a PhD from the University of Houston. I am a Senior Lecturer at HIT.</span>
       </p>
       <div class="hero-affil mono">
         <span class="affil-label">Correspondence</span>
@@ -418,7 +418,7 @@ def sitemap(data: dict) -> str:
 def llms(data: dict) -> str:
     lines = [
         f"# {NAME}: Writing & experiments", "",
-        f"> {NAME} — {TITLE}. Current work: AI execution infrastructure (agent sandboxes, CI runners, caching, build acceleration), GTM strategy, and technical partnerships at Incredibuild / islo.dev. Earlier work: computational genomics (3D genome, Hi-C, ENCODE pipelines, CRISPR), autonomous-driving perception at Mobileye, and physics (PhD, University of Houston). Senior Lecturer at HIT.", "",
+        f"> {NAME} — {TITLE}. Current work: AI execution infrastructure (agent sandboxes, CI runners, caching, build acceleration), GTM strategy, and technical partnerships at Incredibuild. Earlier work: computational genomics (3D genome, Hi-C, ENCODE pipelines, CRISPR), autonomous-driving perception at Mobileye, and physics. PhD from the University of Houston. Senior Lecturer at HIT.", "",
         f"This site collects Yossi Eliaz's writing, field guides, and live experiments. Professional profile, CV, and publications: {HOME} (research index: {HOME}research/).", "",
         "## Selected work", "", *[f"- [{i['title']}]({page_url(i)}): {i['tldr']}" for i in data["selected"]],
         "", "## Featured essay", "", f"- [{data['featured']['title']}]({data['featured']['url']}): {data['featured']['tldr']}",
